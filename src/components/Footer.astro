@@ -1,0 +1,151 @@
+---
+import { FOOTER_GROUPS } from '@/data/navigation';
+import { SITE } from '@/data/site';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo">
+          <span class="footer-en">TIZI<span style="color:var(--tizi-copper);">.</span></span>
+          <span class="footer-zh">梯子研究所</span>
+        </a>
+        <p class="footer-desc">
+          面向中文用户的独立网络选择指南与机场品牌数据库。坚持区分公开资料与独立测试，提供清晰、克制的选购参考与客户端百科。
+        </p>
+        <p class="footer-disclosure">{SITE.disclosureText}</p>
+      </div>
+
+      <div class="footer-grid">
+        {FOOTER_GROUPS.map((group) => (
+          <div class="footer-col">
+            <h3 class="footer-col-title">{group.title}</h3>
+            <ul>
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 {SITE.name} ({SITE.brandMark}) · {SITE.domain}</p>
+      <p class="mono">最近全站核验：{SITE.lastSiteUpdate}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--tizi-ink);
+    color: var(--tizi-paper);
+    border-top: 1px solid var(--tizi-border-dark);
+    padding: 72px 0 36px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.25fr 2fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--tizi-border-dark);
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .footer-en {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+  }
+
+  .footer-zh {
+    font-size: 14px;
+    color: var(--tizi-glacier);
+  }
+
+  .footer-desc {
+    margin: 16px 0 0;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--tizi-silver);
+    max-width: 360px;
+  }
+
+  .footer-disclosure {
+    margin: 16px 0 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--tizi-silver);
+    padding-left: 12px;
+    border-left: 2px solid var(--tizi-copper);
+    max-width: 360px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+  }
+
+  .footer-col-title {
+    margin: 0 0 14px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--tizi-glacier);
+  }
+
+  .footer-col ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-col li + li {
+    margin-top: 9px;
+  }
+
+  .footer-col a {
+    font-size: 13.5px;
+    color: var(--tizi-silver);
+  }
+
+  .footer-col a:hover {
+    color: var(--tizi-paper);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 24px;
+    font-size: 12.5px;
+    color: var(--tizi-silver);
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  @media (max-width: 960px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+    }
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

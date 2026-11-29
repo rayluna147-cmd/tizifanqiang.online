@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { STATIC_PAGES } from '@/data/staticPages';
+import { SITE } from '@/data/site';
+import { getPublishedArticles, getPublishedBrands } from '@/utils/brands';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const articles = await getPublishedArticles();
+const brands = await getPublishedBrands();
+const clients = await getCollection('clients');
+
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '网站地图', url: '/sitemap/' },
+];
+---
+
+<BaseLayout
+  title={`HTML 网站地图｜${SITE.name}`}
+  description="梯子研究所全部公开栏目、专题、客户端百科、品牌档案与深度文章完整索引。"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <PageHeader
+    eyebrow="HTML SITEMAP"
+    title="网站地图"
+    description="以下为本站全部公开可索引页面。草稿品牌与 404 页面不包含在公开索引中。"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section-light">
+    <div class="container sitemap-grid">
+      <div class="sitemap-box">
+        <h2>核心栏目与专题</h2>
+        <ul>
+          <li><a href="/">首页（梯子推荐）</a></li>
+          <li><a href="/airport/">机场推荐总览</a></li>
+          <li><a href="/rankings/">梯子推荐排行榜</a></li>
+          <li><a href="/brands/">机场品牌数据库</a></li>
+          <li><a href="/clients/">客户端百科</a></li>
+          <li><a href="/guides/">使用教程与文章</a></li>
+          {STATIC_PAGES.map((p) => (
+            <li><a href={`/${p.slug}/`}>{p.title}</a></li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="sitemap-box">
+        <h2>客户端百科 ({clients.length})</h2>
+        <ul>
+          {clients.map(({ data: c }) => (
+            <li><a href={`/clients/${c.slug}/`}>{c.name} — {c.shortTitle}</a></li>
+          ))}
+        </ul>
+
+        {brands.length > 0 && (
+          <>
+            <h2 style="margin-top:28px;">已核验品牌档案 ({brands.length})</h2>
+            <ul>
+              {brands.map(({ data: b }) => (
+                <li><a href={`/brands/${b.slug}/`}>{b.name}</a></li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+
+      <div class="sitemap-box">
+        <h2>全部深度文章 ({articles.length})</h2>
+        <ul>
+          {articles.map((a) => (
+            <li><a href={`/articles/${a.id}/`}>{a.data.title}</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sitemap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .sitemap-box {
+    background: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+  }
+  .sitemap-box h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+  }
+  .sitemap-box ul {
+    margin: 0;
+    padding-left: 1.2em;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+  .sitemap-box a:hover {
+    color: var(--tizi-glacier-deep);
+    text-decoration: underline;
+  }
+  @media (max-width: 900px) {
+    .sitemap-grid { grid-template-columns: 1fr; }
+  }
+</style>

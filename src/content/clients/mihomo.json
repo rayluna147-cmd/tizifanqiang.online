@@ -1,0 +1,99 @@
+{
+  "name": "Mihomo",
+  "slug": "mihomo",
+  "shortTitle": "新一代 Clash 兼容开源代理内核",
+  "category": "代理内核",
+  "entityType": "内核",
+  "maintenanceStatus": "活跃维护",
+  "summary": "Mihomo（原 Clash Meta）是当前 Clash 生态最核心的活跃开源代理内核，由 MetaCubeX 社区维护，广泛驱动着桌面端、移动端与软路由上的众多图形客户端。",
+  "systems": ["Windows", "macOS", "Linux", "Android", "路由器"],
+  "features": [
+    "支持几乎全部主流代理协议与传输方式，包括 VLESS Reality、Hysteria2 与 TUIC",
+    "支持 Fake-IP 与 Redir-Host 双 DNS 模式、GeoSite/GeoIP 规则集与域名嗅探",
+    "持续保持与 Clash 订阅生态的高度兼容"
+  ],
+  "officialRepo": "https://github.com/MetaCubeX/mihomo",
+  "downloadChannel": "GitHub MetaCubeX/mihomo Releases（桌面用户建议直接通过 Clash Verge Rev 自动集成使用）",
+  "supportedFormats": ["Mihomo YAML", "Clash YAML"],
+  "supportedProtocols": ["Shadowsocks", "VMess", "VLESS", "Trojan", "Hysteria2", "TUIC", "AnyTLS", "WireGuard"],
+  "quickStart": [
+    "桌面端直接安装 Clash Verge Rev 即可获得完整 Mihomo 能力",
+    "软路由用户可在 OpenClash 或 Nikki/MihomoTProxy 中选择 Mihomo 内核"
+  ],
+  "sections": [
+    {
+      "heading": "项目定位与生态核心地位",
+      "body": [
+        "Mihomo 是由 MetaCubeX 社区维护的开源代理内核，前身为广为人知的 Clash Meta。在原版 Clash 内核停止维护后，Mihomo 全面承接了整个 Clash YAML 生态的演进重任，目前已成为桌面端、移动端与软路由领域装机量最广的开源规则代理内核之一。",
+        "作为底层引擎，Mihomo 并不直接面向普通用户提供图形窗口，而是通过标准化的配置文件与控制 API，为 Clash Verge Rev、FlClash、Clash Meta for Android、OpenClash 等众多知名客户端提供协议解析、加密传输与智能分流能力。"
+      ],
+      "bullets": [
+        "活跃开源维护：持续跟进新协议、新传输层优化与操作系统网络栈适配",
+        "生态承接者：无缝兼容绝大多数机场现有的 Clash 订阅体系",
+        "全场景覆盖：从个人 PC、手机到 OpenWrt 软路由与 Linux 服务器均可部署"
+      ]
+    },
+    {
+      "heading": "核心协议栈与分流特性",
+      "body": [
+        "Mihomo 的一大核心竞争力是极高的协议覆盖度。除了传统的 Shadowsocks、VMess 与 Trojan 外，它原生支持 VLESS（含 XTLS-Vision 与 Reality）、基于 QUIC 的 Hysteria2 与 TUIC、AnyTLS 以及 WireGuard 等现代协议，能够充分发挥机场专线与新型抗干扰协议的性能优势。",
+        "在路由与 DNS 引擎方面，Mihomo 提供了成熟的 Fake-IP 与 Redir-Host 双模式、DoH/DoT/DoQ 加密 DNS、域名嗅探（Sniffer）以及基于 MRS 二进制格式的高效 Rule-Providers 规则集。相比传统纯文本规则列表，MRS 规则集在内存占用与匹配速度上都有显著优化。"
+      ],
+      "bullets": [
+        "支持主流 TCP 与 UDP/QUIC 新协议，兼顾高吞吐与弱网环境表现",
+        "支持 MRS 二进制规则集与 GeoSite/GeoIP 数据库，降低软路由与低配设备内存压力",
+        "内置域名嗅探与细粒度策略组（url-test、fallback、load-balance、relay 等）"
+      ]
+    },
+    {
+      "heading": "不同平台的正确使用方式",
+      "body": [
+        "对于绝大多数个人用户，最省心的用法是直接选择内置 Mihomo 内核的图形客户端，而不是手动下载内核二进制文件。图形客户端会自动帮你管理内核启停、系统代理切换、TUN 虚拟网卡权限以及订阅定时更新。",
+        "对于具备一定网络基础的软路由或 Linux 服务器用户，则可以通过 OpenClash、Nikki（原 MihomoTProxy）或 systemd 服务直接运行 Mihomo 内核，并搭配 MetaCubeXD、Yacd 等 Web 面板在浏览器中可视化切换节点与查看实时流量。"
+      ],
+      "bullets": [
+        "Windows / macOS / Linux 桌面端：首选 Clash Verge Rev 或 FlClash",
+        "Android 移动端：推荐 Clash Meta for Android（CMFA）或 FlClash",
+        "OpenWrt 软路由：在 OpenClash 中启用 Meta/Mihomo 内核，或使用专用透明代理插件",
+        "Web 管理面板：配合 MetaCubeXD 等前端界面实现局域网内多设备统一管理"
+      ]
+    },
+    {
+      "heading": "安全获取与版本选择建议",
+      "body": [
+        "如果你确实需要手动下载 Mihomo 内核（例如为软路由或无界面 Linux 主机更新内核），请务必仅从 GitHub 官方仓库 `MetaCubeX/mihomo` 的 Releases 页面获取，并根据设备 CPU 架构（如 amd64、arm64、amd64-compatible）选择对应版本。",
+        "在版本分支上，普通用户建议优先使用 Stable（稳定版）；只有在机场启用了刚刚合入的新协议特性，或需要验证特定 Bug 修复时，再考虑切换到 Alpha（测试版）。"
+      ],
+      "bullets": [
+        "官方仓库地址：https://github.com/MetaCubeX/mihomo",
+        "桌面用户通常在 Clash Verge Rev 设置中即可一键切换或更新内核，无需手动替换文件",
+        "老旧 CPU 架构设备在 Linux 下如遇指令集报错，可优先选择 compatible 兼容构建版本"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "clash-meta-vs-mihomo",
+    "clash-client-encyclopedia",
+    "clash-verge-rev-guide",
+    "subscription-connection-troubleshooting"
+  ],
+  "faq": [
+    {
+      "question": "为什么现在很多机场都要求升级到 Mihomo 内核？",
+      "answer": "因为新部署的节点普遍采用 Shadowsocks 2022、VLESS Reality 或 Hysteria2 等协议，旧版原版 Clash 内核无法解析这些字段。"
+    },
+    {
+      "question": "Mihomo 和 Clash Verge Rev 是什么关系？",
+      "answer": "Mihomo 是底层负责网络连接与规则分流的开源内核，Clash Verge Rev 是封装了 Mihomo 内核的跨平台桌面图形客户端。"
+    },
+    {
+      "question": "Mihomo 稳定版和 Alpha 版应该选哪个？",
+      "answer": "日常使用优先选稳定版（Stable），稳定性更高；只有在机场明确要求最新实验协议特性或遇到特定问题需要测试修复时，再切换 Alpha 版。"
+    },
+    {
+      "question": "Mihomo 和 sing-box 哪个更好？",
+      "answer": "两者都是当前最优秀的开源代理内核。Mihomo 的优势在于全面兼容 Clash YAML 订阅生态，对大多数机场用户开箱即用；sing-box 则以 JSON 配置和轻量化跨平台架构著称，按机场提供的订阅格式选择即可。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

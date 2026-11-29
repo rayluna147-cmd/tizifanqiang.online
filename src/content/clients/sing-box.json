@@ -1,0 +1,116 @@
+{
+  "name": "sing-box",
+  "slug": "sing-box",
+  "shortTitle": "新一代跨平台通用开源代理平台与内核",
+  "category": "代理内核",
+  "entityType": "客户端与内核",
+  "maintenanceStatus": "活跃维护",
+  "summary": "sing-box 是一个现代化的通用开源代理平台，既提供高性能命令行内核，也提供官方图形客户端（SFA / SFI / SFM），以统一架构、低内存占用和对最新协议的快速支持而受到技术用户青睐。",
+  "systems": ["Windows", "macOS", "Linux", "Android", "iOS", "tvOS", "路由器"],
+  "features": [
+    "单一内核同时支持出站、入站、TUN、DNS 分流与现代传输协议",
+    "官方提供 Android（SFA）、iOS（SFI）与 macOS（SFM）客户端，配置格式统一为 JSON",
+    "在低内存设备、移动网络切换与 Hysteria2 / TUIC / Reality 等新协议场景下表现出色"
+  ],
+  "officialRepo": "https://github.com/SagerNet/sing-box",
+  "downloadChannel": "GitHub SagerNet/sing-box Releases、Google Play 与非国区 App Store 官方页面。",
+  "supportedFormats": ["sing-box JSON"],
+  "supportedProtocols": ["Shadowsocks", "VMess", "VLESS", "Trojan", "Hysteria2", "TUIC", "WireGuard", "ShadowTLS"],
+  "quickStart": [
+    "确认所选机场是否直接提供 sing-box 订阅链接（或使用支持 sing-box 模板的订阅转换）",
+    "在对应平台的 sing-box 客户端中新建 Remote Profile 并粘贴订阅地址",
+    "开启服务后即可在仪表盘查看连接状态与策略组切换"
+  ],
+  "sections": [
+    {
+      "heading": "软件定位与适用人群",
+      "body": [
+        "sing-box 是由 SagerNet 团队主导开发的新一代通用开源代理平台，它既是一套高性能、模块化设计的跨平台代理内核，也配套提供了官方原生图形客户端：Android 端（SFA）、iOS / tvOS 端（SFI）以及 macOS 端（SFM）。此外，许多知名第三方客户端（如 v2rayN、GUI.for.SingBox、Hiddify 等）也将其作为核心引擎集成。",
+        "相比传统需要分别维护多个内核的方案，sing-box 以单一架构统一了入站、出站、TUN 虚拟网卡、DNS 分流与规则集（Rule Set），在内存占用、启动速度和移动端弱网切换表现上优势显著。它尤其适合追求全平台配置统一的技术用户、软路由玩家以及重度使用 Hysteria2、TUIC、VLESS Reality 等现代协议的人群。"
+      ],
+      "bullets": [
+        "适合全平台统一架构用户：手机、电脑、Apple TV 与路由器均可共用同一套 JSON 配置逻辑",
+        "适合现代协议与弱网环境：对 Hysteria2、TUIC v5、VLESS Reality、ShadowTLS 等新协议原生支持极佳",
+        "适合低内存设备与路由器：相比传统方案内存开销更低，在 OpenWrt 软路由与旧手机上运行更稳"
+      ]
+    },
+    {
+      "heading": "正版获取与安全防坑指南",
+      "body": [
+        "sing-box 是完全开源免费的软件，核心代码与各平台发行版均托管在 GitHub 官方仓库 `SagerNet/sing-box`。移动端用户可直接通过 Google Play（Android）或非中国大陆地区 App Store（iOS / iPadOS / macOS / tvOS）搜索官方发布的 `sing-box` 客户端免费下载。",
+        "由于 sing-box 生态热度极高，部分第三方网站会借名发布修改版客户端或来路不明的在线订阅转换服务。请务必认准 SagerNet 官方发布渠道；若需要使用订阅转换将其他格式转为 sing-box JSON，应避免把包含私密节点密码的订阅链接提交给不可信的公共转换站点。"
+      ],
+      "bullets": [
+        "官方下载渠道：GitHub SagerNet/sing-box Releases、Google Play 与非国区 App Store 官方页面",
+        "客户端免费无广告：官方 SFI（iOS）与 SFM（macOS）均免费提供，不需要通过第三方代购",
+        "注意版本语法变更：sing-box 迭代较快，大版本升级（如 1.10 / 1.11 / 1.12）偶尔会废弃旧字段，升级前建议留意官方更新日志"
+      ]
+    },
+    {
+      "heading": "订阅导入与分流模式详解",
+      "body": [
+        "使用官方客户端（SFA / SFI / SFM）时，最省心的前提是机场后台直接提供“sing-box 订阅链接”。在客户端的 Profiles 页面点击新建，选择 `Remote` 类型并粘贴机场的 sing-box JSON 订阅地址，开启自动更新后保存，返回 Dashboard 启动服务即可。",
+        "sing-box 的分流能力高度依赖规则集（`rule_set`，采用高效的 `.srs` 二进制格式取代老旧庞大的 GeoIP / GeoSite 单文件）与 DNS 路由联动。只要配置文件中包含完整的策略组（`selector` / `urltest`），用户就可以在客户端 Groups 面板中像使用 Clash 一样自由切换地区节点或自动测速选优。"
+      ],
+      "bullets": [
+        "Remote Profile（推荐）：直接绑定机场的 sing-box 远程订阅，支持定时自动同步最新节点与规则",
+        "Local Profile：适合自建节点玩家手动导入本地编写好的 `config.json` 配置文件",
+        "Rule Set（.srs）分流：按需加载轻量化二进制规则集，大幅降低内存占用并加快移动端启动速度",
+        "策略组切换：在 Groups 页面可查看各地区延迟并切换节点，体验与 Clash 策略组类似"
+      ]
+    },
+    {
+      "heading": "进阶配置与排障要点",
+      "body": [
+        "sing-box 最大的上手门槛在于“配置版本兼容性”。如果导入订阅后启动报错，提示某个字段已废弃（deprecated）或未知字段（unknown field），通常是因为机场输出的 JSON 模板版本落后于你当前安装的 sing-box 客户端版本。此时可优先检查机场后台是否提供新版 sing-box 订阅，或在客户端日志中查看具体报错行。",
+        "在移动端和桌面端开启 TUN 模式时，sing-box 的 DNS 分流配置非常关键。若出现“节点已连接但部分国内 App 无法加载或海外网站解析慢”，通常是 DNS 规则未正确区分国内外域名，或 Fake-IP 与特定局域网环境产生冲突，可通过客户端内置的 Logs 与 Connections 面板实时追踪每条请求的匹配情况。"
+      ],
+      "bullets": [
+        "版本兼容排障：遇到 JSON 解析报错时，优先核对客户端版本与机场 sing-box 模板所适配的版本区间",
+        "利用 Logs 定位问题：官方客户端提供清晰的实时日志，能直接指出是字段语法错误、DNS 失败还是出站握手超时",
+        "Clash API 兼容：sing-box 支持开启 Clash 兼容 API，可配合外部 Web 面板（如 Yacd / Metacubexd）进行可视化管理"
+      ]
+    },
+    {
+      "heading": "与同平台其他客户端对比",
+      "body": [
+        "在代理内核与全平台客户端领域，sing-box 常被拿来与 Mihomo（Clash.Meta）以及 Xray-core 做对比。相比 Mihomo，sing-box 的架构更现代、内存占用更低，且官方直接提供免费开源的 iOS / macOS / Android 客户端；但 Mihomo 在机场生态中的默认支持率仍然更高，且 YAML 配置对普通用户更易读。",
+        "相比传统的 Xray-core，sing-box 不仅支持常规代理协议，还原生整合了 Hysteria2、TUIC、WireGuard 与完善的 TUN / DNS 路由体系，不需要像旧方案那样拼装多个组件。对于普通新手而言，如果机场原生支持 sing-box 订阅，直接用官方客户端体验极佳；如果机场只提供 Clash 或通用订阅，则优先选择 Clash Verge Rev、Shadowrocket 或 v2rayNG 更省事。"
+      ],
+      "bullets": [
+        "对比 Mihomo / Clash 生态：sing-box 内存更省且官方 iOS 客户端免费；Clash 生态胜在机场默认普及率最高、YAML 配置更易上手",
+        "对比 Xray-core / v2rayN：sing-box 对新协议（Hysteria2 / TUIC）与 TUN 路由集成更原生；v2rayN 则可通过切换内核同时驾驭两者",
+        "对比 Shadowrocket / Stash：iOS 上 SFI 完全免费开源，但在非 sing-box 订阅的开箱即用程度上不如小火箭与 Stash"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "sing-box-client-encyclopedia",
+    "multi-platform-client-selection-guide",
+    "subscription-connection-troubleshooting",
+    "v2rayn-windows-guide"
+  ],
+  "faq": [
+    {
+      "question": "普通新手需要一开始就用 sing-box 吗？",
+      "answer": "如果机场已原生提供 sing-box 订阅，使用体验非常流畅且全平台免费；如果机场只提供 Clash 或通用订阅，新手选择 Clash Verge Rev、Shadowrocket 或 v2rayNG 会更省去格式转换的步骤。"
+    },
+    {
+      "question": "sing-box 的 iOS 客户端（SFI）是免费的吗？",
+      "answer": "是的。官方在非中国大陆地区 App Store 上架的 sing-box（SFI）完全免费且开源，支持 iPhone、iPad、Mac（Apple Silicon）与 Apple TV。"
+    },
+    {
+      "question": "为什么机场的 Clash 订阅链接不能直接导入 sing-box？",
+      "answer": "sing-box 使用独立的 JSON 配置规范，无法直接解析 Clash YAML 文件。需要在机场后台复制专用的 sing-box 订阅链接，或使用支持 sing-box 模板的订阅转换工具。"
+    },
+    {
+      "question": "更新 sing-box 客户端后，原来的订阅突然报错无法启动怎么办？",
+      "answer": "sing-box 在大版本更新时会逐步移除旧版废弃配置字段。建议先在客户端日志中查看具体报错字段，并联系机场更新 sing-box 订阅模板，或暂时回退到与模板匹配的客户端版本。"
+    },
+    {
+      "question": "Windows 上如何使用 sing-box？",
+      "answer": "sing-box 官方在 Windows 上主要提供命令行内核。如果希望获得图形化界面，可以在 Windows 上使用支持 sing-box 内核的第三方开源客户端（如 v2rayN 切换内核，或专用的 sing-box GUI 客户端）。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

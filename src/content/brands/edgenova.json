@@ -1,0 +1,56 @@
+{
+  "name": "边缘节点",
+  "englishName": "EdgeNova",
+  "slug": "edgenova",
+  "summary": "定位偏中高端的百 G 套餐方案：折前 25 元/月提供 100GB 流量，支持优惠码 xk808。虽然起步价在六家中最高，但对于预算更宽松、希望避开极低价拥挤池子的用户来说，是一个值得纳入对比的百 G 选项。",
+  "officialUrl": null,
+  "affiliateUrl": "https://wep.edgenovaaff.com/#/?code=4wmwcLDL",
+  "couponCode": "xk808",
+  "rankOrder": 5,
+  "featured": true,
+  "status": "published",
+  "startingPriceDisplay": "¥25/月起（折前 · 100GB）",
+  "plans": [
+    {
+      "id": "en-monthly-100",
+      "name": "标准月付套餐",
+      "billingCycle": "月付",
+      "priceCny": 25,
+      "priceDisplay": "¥25/月（折前，优惠码 xk808）",
+      "trafficGb": 100,
+      "trafficDisplay": "100 GB/月",
+      "deviceLimit": "以官网最新说明为准",
+      "speedLimit": "以官网最新说明为准",
+      "notes": "25 元百 G 档，可用优惠码 xk808"
+    }
+  ],
+  "supportedSystems": ["Windows", "macOS", "Android", "iOS"],
+  "compatibleClients": ["Clash Verge Rev", "Shadowrocket", "Quantumult X", "Stash", "v2rayN", "v2rayNG"],
+  "lineFeatures": ["中高端定价定位", "百 G 月付方案"],
+  "ipTypes": ["以官网节点标注为准"],
+  "protocols": ["主流订阅协议（兼容 Mihomo / 小火箭）"],
+  "pros": [
+    "100GB 流量能够满足常规主力办公与开发需求",
+    "定价高于 15–18 元入门档，天然筛选掉一部分极低价重度跑流量用户",
+    "提供优惠码 xk808 降低实际月付成本"
+  ],
+  "cons": [
+    "折前 25 元/100GB 单价在六家中偏高，对预算敏感用户不如光年梯、极连云划算"
+  ],
+  "suitableFor": ["预算相对宽松的用户", "愿意为更低拥挤度付一点溢价的日常用户"],
+  "testRecords": [],
+  "sources": [
+    {
+      "title": "梯子研究所品牌档案收录",
+      "type": "provider"
+    }
+  ],
+  "lastVerifiedAt": "2026-11-29",
+  "faq": [
+    {
+      "question": "为什么边缘节点排在第五？",
+      "answer": "边缘节点提供 100GB 流量，但折前 25 元/月在六家中起步价最高（折前单 GB ¥0.25），对于大多数追求均衡性价比的普通读者而言门槛偏高，因此排在 18 元百 G 档和 15 元轻量档之后。"
+    }
+  ],
+  "relatedArticles": ["stable-tizi-evaluation-guide", "airport-pricing-billing-guide"]
+}

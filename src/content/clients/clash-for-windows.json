@@ -1,0 +1,100 @@
+{
+  "name": "Clash for Windows",
+  "slug": "clash-for-windows",
+  "shortTitle": "经典桌面端（已停止维护）",
+  "category": "Clash 生态",
+  "entityType": "客户端",
+  "maintenanceStatus": "已停止维护",
+  "replacementNote": "Clash for Windows（简称 CFW）已于 2023 年 11 月正式停止维护并清空仓库。请勿继续从第三方下载站安装所谓新版，建议迁移至 Clash Verge Rev 或 v2rayN。",
+  "summary": "Clash for Windows 曾是 Windows 与 macOS 上普及度最高的 Clash 图形客户端，因其操作直观、文档丰富而被大量教程引用，但目前属于已停更历史软件。",
+  "systems": ["Windows（历史版本）", "macOS（历史版本）", "Linux（历史版本）"],
+  "features": [
+    "曾率先普及可视化策略组、Parsers 配置预处理与 Service Mode",
+    "已停止安全更新与内核适配，不再支持较新的代理协议",
+    "市面上流传的第三方“汉化版”或“最新破解版”存在较高安全风险"
+  ],
+  "officialRepo": null,
+  "downloadChannel": "官方已停止分发，请直接改用活跃维护的 Clash Verge Rev 或 v2rayN。",
+  "supportedFormats": ["Clash YAML"],
+  "supportedProtocols": ["Shadowsocks", "VMess", "Trojan（旧版内核范围）"],
+  "quickStart": [
+    "如设备中仍安装旧版 CFW，建议复制现有订阅链接后卸载",
+    "安装 Clash Verge Rev 并重新导入订阅即可平滑过渡"
+  ],
+  "sections": [
+    {
+      "heading": "项目背景与历史影响",
+      "body": [
+        "Clash for Windows（简称 CFW）曾是桌面端知名度最高的 Clash 图形客户端。尽管名字里带有 Windows，但它实际上基于 Electron 框架开发，同时提供过 Windows、macOS 与 Linux 版本。在 2020 至 2023 年间，CFW 几乎是中文互联网代理教程的默认配图软件。",
+        "2023 年 11 月，CFW 作者正式宣布停止维护并清空了官方发布仓库。此后虽然网络上仍有旧版本存档流传，但项目本身已彻底进入历史阶段，不再提供任何功能更新、协议适配或安全漏洞修复。"
+      ],
+      "bullets": [
+        "曾经普及了 Profiles 订阅管理、Proxies 策略组面板、Logs 实时日志与 Connections 连接监控",
+        "其 Service Mode 与 TUN 模式的交互思路被后来的多款桌面客户端沿用",
+        "官方停更后无任何“官方接手版”或“官方中文新版”"
+      ]
+    },
+    {
+      "heading": "为什么不建议继续使用旧版 CFW",
+      "body": [
+        "不少老用户觉得“旧版 CFW 还能打开、还能连上”，因此迟迟没有更换。但从长期实用与安全角度看，继续使用停更客户端存在两个明显短板：第一是协议落后，CFW 停更前主要围绕原版 Clash 内核设计，对如今机场广泛部署的 VLESS Reality、Hysteria2、TUIC 等新协议无法原生支持，导致节点导入失败或全部超时。",
+        "第二是安全隐患。CFW 基于旧版 Electron 与旧版内核，历史版本曾暴露过与本地端口及配置解析相关的安全问题；更危险的是，目前搜索引擎中充斥着大量篡改过的“CFW 汉化最新绿色版”，极易被植入木马或劫持流量。"
+      ],
+      "bullets": [
+        "无法解析新版机场订阅中的 VLESS、Hysteria2、TUIC 等字段",
+        "旧版 Electron 框架与历史内核不再接收安全补丁",
+        "第三方打包的“汉化版”“破解版”来源不可信，存在极高供应链投毒风险"
+      ]
+    },
+    {
+      "heading": "从 CFW 平滑迁移到 Clash Verge Rev 的步骤",
+      "body": [
+        "好消息是，从 Clash for Windows 迁移到 Clash Verge Rev 非常顺畅。两者的核心概念（订阅链接、策略组、规则模式、系统代理、TUN 模式）几乎完全一致，你不需要重新购买套餐，也不用学习复杂的命令行。",
+        "迁移前唯一需要注意清理 CFW 的系统代理开关与 Service Mode 服务，避免旧版后台服务与新客户端争夺端口或虚拟网卡权限。"
+      ],
+      "bullets": [
+        "第一步：打开旧版 CFW，在 Profiles 页面右键或查看订阅设置，复制完整的机场订阅 URL",
+        "第二步：在 General 页面关闭 System Proxy 与 TUN Mode；若曾安装过 Service Mode，先点击卸载服务",
+        "第三步：彻底退出并卸载 Clash for Windows",
+        "第四步：前往 Clash Verge Rev 官方 GitHub Releases 下载安装，粘贴订阅链接并开启系统代理即可"
+      ]
+    },
+    {
+      "heading": "替代方案对比：Clash Verge Rev 还是 v2rayN",
+      "body": [
+        "对于绝大多数原 CFW 用户，Clash Verge Rev 是最自然的替代品：界面更现代、自带原生中文、默认内置 Mihomo 内核、内存占用也比 Electron 时代的 CFW 更低。",
+        "如果你在 Windows 上不仅使用 Clash 订阅，还经常需要导入单条 vless://、vmess:// 链接，或者希望在同一软件里自由切换 Xray、sing-box 与 Mihomo 多种内核，那么同样活跃维护的 v2rayN 会是更灵活的备选方案。"
+      ],
+      "bullets": [
+        "习惯 CFW 的订阅与规则分流模式：直接迁移至 Clash Verge Rev",
+        "需要多内核兼容与单节点灵活导入：选择 v2rayN",
+        "不要再寻找或安装所谓的“CFW 魔改版”"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "clash-client-encyclopedia",
+    "clash-verge-rev-guide",
+    "multi-platform-client-selection-guide",
+    "tizi-airport-vpn-client-difference"
+  ],
+  "faq": [
+    {
+      "question": "为什么很多机场教程里还在写 Clash for Windows？",
+      "answer": "部分早期教程尚未更新。只要机场提供标准 Clash 订阅，都可以直接导入 Clash Verge Rev，操作逻辑几乎一致。"
+    },
+    {
+      "question": "网上搜到的“Clash for Windows 汉化最新版”安全吗？",
+      "answer": "不安全。CFW 官方已于 2023 年底永久停更，市面上标榜“2025/2026 最新版”的安装包均非官方出品，存在捆绑恶意程序或窃取数据的风险，请勿下载。"
+    },
+    {
+      "question": "卸载 CFW 后，我原来的机场套餐和节点会丢失吗？",
+      "answer": "不会。节点和套餐数据保存在你的机场账号里，卸载前只需复制好订阅链接（或卸载后重新登录机场官网复制），在新客户端里导入即可恢复。"
+    },
+    {
+      "question": "CFW 里的 Parsers 配置预处理在 Clash Verge Rev 里对应什么？",
+      "answer": "对应 Clash Verge Rev 中的「覆写（Merge / Script）」功能，同样可以在不改动原订阅的前提下自定义规则与 DNS。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

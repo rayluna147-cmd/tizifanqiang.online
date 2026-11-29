@@ -1,0 +1,187 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FaqAccordion from '@/components/FaqAccordion.astro';
+import { SITE } from '@/data/site';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildSoftwareJsonLd } from '@/utils/seo';
+
+export async function getStaticPaths() {
+  const clients = await getCollection('clients');
+  return clients.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { client: entry.data },
+  }));
+}
+
+const { client } = Astro.props;
+const allArticles = await getCollection('articles', ({ data }) => !data.draft);
+const relatedArticleEntries = allArticles.filter((a) => client.relatedArticles.includes(a.id));
+const pageUrl = `${SITE.url}/clients/${client.slug}/`;
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '客户端百科', url: '/clients/' },
+  { name: client.name, url: `/clients/${client.slug}/` },
+];
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  buildSoftwareJsonLd({
+    name: client.name,
+    description: client.summary,
+    systems: client.systems,
+    url: pageUrl,
+  }),
+  ...(client.faq.length ? [buildFaqJsonLd(client.faq)!] : []),
+];
+---
+
+<BaseLayout
+  title={`${client.name} 客户端百科：支持系统、下载渠道与使用指南｜${SITE.name}`}
+  description={client.summary}
+  jsonLd={jsonLd}
+>
+  <section class="section-dark" style="padding: 56px 0 64px;">
+    <div class="container-narrow">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><a href="/clients/">客户端百科</a><span>/</span><span>{client.name}</span>
+      </nav>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+        <span class="tag tag-dark">{client.entityType}</span>
+        <span class="tag tag-copper">{client.maintenanceStatus}</span>
+        <span class="mono" style="font-size:12px; color:var(--tizi-silver); align-self:center;">更新于 {client.updatedAt}</span>
+      </div>
+      <h1 style="margin:0; font-size: clamp(30px, 3.6vw, 44px);">{client.name}</h1>
+      <p style="margin:10px 0 0; font-size:16px; color:var(--tizi-glacier);">{client.shortTitle}</p>
+      <p style="margin:14px 0 0; font-size:16.5px; color:var(--tizi-silver); line-height:1.75;">{client.summary}</p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container-narrow">
+      {client.replacementNote && (
+        <div class="disclosure-note" style="margin-bottom: 24px;">
+          <strong>维护状态提示：</strong>{client.replacementNote}
+        </div>
+      )}
+
+      <div class="client-spec-grid">
+        <div class="spec-card">
+          <h3>支持系统</h3>
+          <p>{client.systems.join(' · ')}</p>
+        </div>
+        <div class="spec-card">
+          <h3>兼容订阅格式</h3>
+          <p>{client.supportedFormats.join(' · ')}</p>
+        </div>
+        <div class="spec-card">
+          <h3>支持协议</h3>
+          <p>{client.supportedProtocols.join('、')}</p>
+        </div>
+        <div class="spec-card">
+          <h3>官方项目与下载渠道</h3>
+          <p>{client.downloadChannel}</p>
+          {client.officialRepo && (
+            <p style="margin-top:8px;">
+              <a href={client.officialRepo} target="_blank" rel="noopener noreferrer" style="color:var(--tizi-glacier-deep); text-decoration:underline;">
+                {client.officialRepo}
+              </a>
+            </p>
+          )}
+        </div>
+      </div>
+
+      <div class="prose" style="margin-top: 32px;">
+        <h2>核心特点</h2>
+        <ul>
+          {client.features.map((f) => <li>{f}</li>)}
+        </ul>
+
+        <h2>基础使用指南</h2>
+        <ol>
+          {client.quickStart.map((step) => <li>{step}</li>)}
+        </ol>
+
+        {client.sections.map((sec) => (
+          <>
+            <h2>{sec.heading}</h2>
+            {sec.body.map((p) => <p>{p}</p>)}
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul>
+                {sec.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            )}
+          </>
+        ))}
+      </div>
+
+      {relatedArticleEntries.length > 0 && (
+        <section class="client-related">
+          <h2>相关深度文章</h2>
+          <div class="client-related-links">
+            {relatedArticleEntries.map((art) => (
+              <a href={`/articles/${art.id}/`} class="related-pill">{art.data.title} →</a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <FaqAccordion items={client.faq} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .client-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .spec-card {
+    background: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+  }
+  .spec-card h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--tizi-copper);
+  }
+  .spec-card p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--tizi-ink);
+    line-height: 1.65;
+  }
+  .client-related {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--tizi-border);
+  }
+  .client-related h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+  }
+  .client-related-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .related-pill {
+    display: block;
+    background: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .related-pill:hover {
+    border-color: var(--tizi-glacier-strong);
+  }
+  @media (max-width: 680px) {
+    .client-spec-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

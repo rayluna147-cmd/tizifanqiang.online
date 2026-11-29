@@ -1,0 +1,371 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { SITE } from '@/data/site';
+
+interface Props {
+  brands: CollectionEntry<'brands'>[];
+  draftCount: number;
+}
+
+const { brands, draftCount } = Astro.props;
+const [spotlight, ...others] = brands;
+---
+
+<section class="section-light">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">VERIFIED DIRECTORY · FEATURED {SITE.featuredLimit}</div>
+        <h2 class="section-title">精选机场推荐</h2>
+        <p class="section-subtitle">
+          了解不同机场品牌的套餐、服务特点和使用条件。所有品牌均从动态数据库读取，首页默认展示 {SITE.featuredLimit} 个精选席位，支持无限扩展。
+        </p>
+      </div>
+      <a href="/brands/" class="btn btn-ghost-light">查看全部品牌档案 →</a>
+    </div>
+
+    {brands.length > 0 && spotlight ? (
+      <div class="directory-layout reveal">
+        <article class="spotlight-card">
+          <div class="spotlight-top">
+            <span class="tag tag-copper">重点关注 · #{spotlight.data.rankOrder}</span>
+            <span class="mono verified-date">核验于 {spotlight.data.lastVerifiedAt}</span>
+          </div>
+          <div class="brand-identity">
+            <div class="brand-monogram">{spotlight.data.englishName.slice(0, 2).toUpperCase()}</div>
+            <div>
+              <h3>{spotlight.data.name}</h3>
+              <p class="brand-en-sub">{spotlight.data.englishName}</p>
+            </div>
+          </div>
+          <p class="spotlight-summary">{spotlight.data.summary}</p>
+
+          <div class="spotlight-meta">
+            <div>
+              <span class="meta-label">参考起步价</span>
+              <strong class="mono">{spotlight.data.startingPriceDisplay}</strong>
+            </div>
+            {spotlight.data.couponCode && (
+              <div>
+                <span class="meta-label">专属优惠码</span>
+                <strong class="mono" style="color:var(--tizi-copper);">{spotlight.data.couponCode}</strong>
+              </div>
+            )}
+            <div>
+              <span class="meta-label">线路特点</span>
+              <strong>{spotlight.data.lineFeatures.join(' / ') || '待核验'}</strong>
+            </div>
+            <div>
+              <span class="meta-label">支持客户端</span>
+              <strong>{spotlight.data.compatibleClients.slice(0, 4).join(' · ')}</strong>
+            </div>
+          </div>
+
+          <div class="spotlight-actions">
+            <a href={`/brands/${spotlight.data.slug}/`} class="btn btn-ink">查看品牌详情</a>
+            {spotlight.data.affiliateUrl ? (
+              <a
+                href={spotlight.data.affiliateUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="btn btn-primary"
+              >
+                访问入口
+              </a>
+            ) : (
+              <a href={`/brands/${spotlight.data.slug}/#pricing`} class="btn btn-ghost-light">查看套餐资料</a>
+            )}
+          </div>
+          {spotlight.data.affiliateUrl && <p class="mini-disclosure">{SITE.disclosureText}</p>}
+        </article>
+
+        <div class="directory-list">
+          {others.map((brand) => (
+            <article class="directory-row">
+              <div class="row-main">
+                <div class="row-title-line">
+                  <span class="mono row-rank">0{brand.data.rankOrder}</span>
+                  <h3><a href={`/brands/${brand.data.slug}/`}>{brand.data.name}</a></h3>
+                  <span class="mono row-price">{brand.data.startingPriceDisplay}</span>
+                  {brand.data.couponCode && (
+                    <span class="tag tag-copper mono">优惠码：{brand.data.couponCode}</span>
+                  )}
+                </div>
+                <p class="row-summary">{brand.data.summary}</p>
+                <div class="row-tags">
+                  {brand.data.lineFeatures.slice(0, 2).map((feat) => <span class="tag">{feat}</span>)}
+                  {brand.data.compatibleClients.slice(0, 3).map((c) => <span class="tag">{c}</span>)}
+                </div>
+              </div>
+              <div class="row-actions">
+                <span class="mono row-date">核验 {brand.data.lastVerifiedAt}</span>
+                <div class="row-btns">
+                  <a href={`/brands/${brand.data.slug}/`} class="btn btn-ghost-light btn-xs">查看详情</a>
+                  {brand.data.affiliateUrl && (
+                    <a
+                      href={brand.data.affiliateUrl}
+                      target="_blank"
+                      rel="nofollow sponsored noopener noreferrer"
+                      class="btn btn-ink btn-xs"
+                    >
+                      访问入口
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="empty-directory reveal">
+        <div class="empty-left">
+          <span class="tag tag-copper">资料核验机制生效中</span>
+          <h3>当前数据库已预置 {draftCount} 份标准品牌草稿模板，暂未公开发布未核验品牌</h3>
+          <p>
+            为坚持「不虚构品牌名称、不编造套餐价格、不伪造测速数据与注册链接」的编辑原则，梯子研究所仅公开已完成真实资料核验的机场品牌。
+            录入真实资料并将 <code>status</code> 设为 <code>published</code> 后，首页精选与排行榜将自动动态渲染。
+          </p>
+        </div>
+        <div class="empty-right">
+          <a href="/methodology/" class="btn btn-ink">查看评测与核验标准</a>
+          <a href="/articles/2026-tizi-recommendation-guide/" class="btn btn-ghost-light">阅读 2026 梯子推荐指南</a>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .directory-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1.35fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .spotlight-card {
+    background-color: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-md);
+    padding: 30px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .spotlight-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .verified-date {
+    font-size: 12px;
+    color: var(--tizi-muted);
+  }
+
+  .brand-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .brand-monogram {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-sm);
+    background-color: var(--tizi-ink);
+    color: var(--tizi-glacier);
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .brand-identity h3 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .brand-en-sub {
+    margin: 2px 0 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--tizi-muted);
+  }
+
+  .spotlight-summary {
+    margin: 0 0 22px;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--tizi-slate);
+  }
+
+  .spotlight-meta {
+    display: grid;
+    gap: 14px;
+    padding: 18px 0;
+    border-top: 1px solid var(--tizi-border);
+    border-bottom: 1px solid var(--tizi-border);
+    margin-bottom: 22px;
+  }
+
+  .meta-label {
+    display: block;
+    font-size: 12px;
+    color: var(--tizi-muted);
+    margin-bottom: 2px;
+  }
+
+  .spotlight-meta strong {
+    font-size: 14px;
+    color: var(--tizi-ink);
+  }
+
+  .spotlight-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .mini-disclosure {
+    margin: 14px 0 0;
+    font-size: 12px;
+    color: var(--tizi-muted);
+  }
+
+  .directory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .directory-row {
+    background-color: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-md);
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+  }
+
+  .directory-row:hover {
+    border-color: var(--tizi-glacier-strong);
+    transform: translateY(-2px);
+  }
+
+  .row-title-line {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .row-rank {
+    font-size: 12px;
+    color: var(--tizi-copper);
+    font-weight: 700;
+  }
+
+  .row-title-line h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .row-price {
+    font-size: 13px;
+    color: var(--tizi-glacier-deep);
+    font-weight: 600;
+  }
+
+  .row-summary {
+    margin: 6px 0 12px;
+    font-size: 14px;
+    color: var(--tizi-slate);
+    line-height: 1.6;
+  }
+
+  .row-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .row-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .row-date {
+    font-size: 11.5px;
+    color: var(--tizi-muted);
+  }
+
+  .row-btns {
+    display: flex;
+    gap: 8px;
+  }
+
+  .btn-xs {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  .empty-directory {
+    background-color: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-md);
+    padding: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .empty-left {
+    max-width: 700px;
+  }
+
+  .empty-left h3 {
+    margin: 14px 0 10px;
+    font-size: 22px;
+  }
+
+  .empty-left p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--tizi-slate);
+    line-height: 1.75;
+  }
+
+  .empty-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 960px) {
+    .directory-layout {
+      grid-template-columns: 1fr;
+    }
+    .directory-row {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .row-actions {
+      align-items: flex-start;
+    }
+  }
+</style>

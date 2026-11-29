@@ -1,0 +1,116 @@
+{
+  "name": "Stash",
+  "slug": "stash",
+  "shortTitle": "iOS 与 macOS 上的 Clash 兼容规则客户端",
+  "category": "iOS 客户端",
+  "entityType": "客户端",
+  "maintenanceStatus": "活跃维护",
+  "summary": "Stash 是专为苹果生态（iOS、iPadOS、macOS、tvOS）打造的规则代理客户端，原生兼容 Clash YAML 配置语法，适合希望在桌面端与苹果设备间统一配置习惯的用户。",
+  "systems": ["iOS", "iPadOS", "macOS", "tvOS"],
+  "features": [
+    "原生支持标准 Clash / Mihomo YAML 订阅，无需额外订阅转换",
+    "支持 iCloud 同步配置文件与覆写规则，苹果多设备体验统一",
+    "支持 VLESS、Hysteria2、TUIC、WireGuard 等现代协议与 DNS 覆写"
+  ],
+  "officialRepo": null,
+  "downloadChannel": "通过非中国大陆地区 Apple ID 在 App Store 获取（iOS 与 macOS 版本按官方商店说明购买）。",
+  "supportedFormats": ["Clash YAML", "Mihomo YAML"],
+  "supportedProtocols": ["Shadowsocks", "VMess", "VLESS", "Trojan", "Hysteria2", "TUIC", "WireGuard"],
+  "quickStart": [
+    "安装 Stash 后，在配置文件页面点击“从 URL 下载”",
+    "粘贴机场提供的 Clash 订阅链接并设为当前配置",
+    "返回首页启动服务并在策略组中切换目标地区节点"
+  ],
+  "sections": [
+    {
+      "heading": "软件定位与适用人群",
+      "body": [
+        "Stash 是苹果全生态（iOS、iPadOS、macOS、tvOS）上最具现代感的 Clash 兼容规则客户端。它最大的价值在于打通了桌面端与移动端的配置割裂：如果你在 Windows 或 macOS 上习惯使用 Clash Verge Rev 或 Mihomo，那么在 iPhone、iPad 甚至 Apple TV 上直接使用 Stash，就能无缝沿用同一套 Clash YAML 订阅与策略组逻辑。",
+        "除了原生兼容 Clash 语法外，Stash 还深度融入了苹果系统特性，提供原生 SwiftUI 风格界面、iCloud 配置同步、桌面小组件以及 Apple TV（tvOS）支持。对于同时拥有多台苹果设备、重视界面美观度与现代协议支持的用户来说，Stash 是非常顺手的长期主力工具。"
+      ],
+      "bullets": [
+        "适合 Clash 生态用户：直接导入机场的 Clash / Mihomo 订阅链接，无需第三方订阅转换",
+        "适合苹果全家桶用户：支持 iOS、iPadOS、macOS 与 tvOS，可通过 iCloud 同步配置与覆写",
+        "适合新协议用户：完整跟进 VLESS Reality、Hysteria2、TUIC、WireGuard 等主流现代协议"
+      ]
+    },
+    {
+      "heading": "正版获取与安全防坑指南",
+      "body": [
+        "Stash 仅在非中国大陆地区的 App Store 上架，需要通过外区 Apple ID 购买下载。需要注意的是，Stash 的 iOS / iPadOS / tvOS 版本与原生 macOS 版本在 App Store 中可能存在独立授权或套装说明，购买前请在商店页面仔细核对对应平台。",
+        "与其他苹果端付费代理工具一样，请务必通过官方 App Store 获取正版，避免使用来源不明的第三方 IPA 或共享账号的 iCloud 登录。此外，在导入外部“覆写（Override）”文件时，应优先选择开源可审计的规则，防止恶意覆写篡改 DNS 或劫持流量。"
+      ],
+      "bullets": [
+        "通过非国区 App Store 官方页面购买，认准正版应用图标与开发者信息",
+        "切勿在系统设置 iCloud 中登录他人共享的 Apple ID，仅在 App Store 内切换下载",
+        "覆写（Override）功能权限较高，导入远程覆写前建议先预览其 YAML 内容"
+      ]
+    },
+    {
+      "heading": "订阅导入与分流模式详解",
+      "body": [
+        "在 Stash 中导入订阅非常直观：在机场后台复制“Clash 订阅链接”，打开 Stash 底部“设置”或“配置文件”页面，点击“从 URL 下载”并粘贴链接。下载完成后选中该配置文件，返回首页开启代理开关即可自动加载机场预设好的所有策略组（如香港自动、美国流媒体、AI 专用等）。",
+        "Stash 提供与桌面端 Clash 一致的三种核心出站模式：规则模式（Rule）、全局模式（Global）和直连模式（Direct）。日常使用只需保持“规则模式”，并在策略组页面按需为不同业务指定对应地区节点即可。"
+      ],
+      "bullets": [
+        "规则模式（Rule，推荐）：按配置文件中的规则集精准分流，国内直连、海外按策略组转发",
+        "全局模式（Global）：所有流量强制走 GLOBAL 策略组选定的单一节点，适合排障或全流量测试",
+        "直连模式（Direct）：所有请求直接连接目标服务器，不经过任何代理节点",
+        "覆写（Override）：在不修改原机场订阅的前提下，叠加自定义分流规则、DNS 或去广告策略"
+      ]
+    },
+    {
+      "heading": "进阶配置与排障要点",
+      "body": [
+        "Stash 内置了非常清晰的“请求”与“连接”监控面板，当某个网站无法打开、流媒体提示地区限制或 AI 服务报错时，可以直接在请求记录中搜索对应域名，一眼看出它命中了哪条规则、走了哪个节点以及 DNS 解析结果，排障效率极高。",
+        "对于需要长期稳定运行的用户，建议在配置文件设置中开启定时自动更新，并在遇到“订阅导入报错”时检查机场提供的链接是否为标准 Clash / Mihomo YAML 格式。如果机场订阅中包含了不规范的旧版字段，可通过联系机场客服或切换 Mihomo 兼容订阅来解决。"
+      ],
+      "bullets": [
+        "利用覆写统一 DNS 与分流：将自己常用的 AI、流媒体与自定义直连规则写成覆写，换机场也不用重新配置",
+        "Fake-IP 与 Redir-Host 切换：若遇到部分国内 App 或局域网设备访问异常，可在 DNS 设置中检查 Fake-IP 过滤列表",
+        "MITM 与脚本支持：Stash 同样兼容部分脚本与重写能力，但日常仅需分流时保持默认关闭更省电稳定"
+      ]
+    },
+    {
+      "heading": "与同平台其他客户端对比",
+      "body": [
+        "在 iOS 端三大热门付费客户端中，Stash 的定位非常明确：它是“苹果生态里的原生 Clash”。相比 Shadowrocket，Stash 在策略组管理、多规则可视化与 Apple TV 支持上优势明显，且无需把 Clash 订阅转换成通用订阅；但价格略高于小火箭，且不直接主打通用 Base64 单链接列表。",
+        "相比 Quantumult X，Stash 的优势在于完全兼容 Clash / Mihomo 生态，同时对 VLESS、Hysteria2、TUIC 等新协议的支持更加积极。如果你电脑端已经在用 Clash Verge Rev 或 Clash Party，手机端选 Stash 是学习成本最低的方案。"
+      ],
+      "bullets": [
+        "对比 Shadowrocket：Stash 胜在原生 Clash YAML 策略组、iCloud 多端同步与 tvOS 支持；小火箭胜在价格更亲民、通用订阅通吃",
+        "对比 Quantumult X：Stash 胜在与桌面端 Clash 配置统一、新协议支持全面；圈 X 胜在更庞大的历史脚本与重写社区",
+        "对比 sing-box（SFI）：Stash 界面交互更符合普通用户直觉，且主流机场的 Clash 订阅普及度远高于 sing-box JSON"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "quantumult-x-vs-stash",
+    "shadowrocket-complete-guide",
+    "multi-platform-client-selection-guide",
+    "subscription-connection-troubleshooting"
+  ],
+  "faq": [
+    {
+      "question": "Stash 和 Shadowrocket 的最大区别是什么？",
+      "answer": "Stash 直接使用机场的 Clash YAML 配置，策略组与规则结构与桌面端 Clash Verge Rev 保持一致；Shadowrocket 则更偏向轻量化通用订阅，价格也更低。"
+    },
+    {
+      "question": "Stash 导入通用 Base64 订阅链接为什么报错？",
+      "answer": "Stash 原生解析的是 Clash / Mihomo YAML 格式配置文件。请在机场后台复制“Clash 订阅链接”，不要直接粘贴 V2Ray 或通用 Base64 订阅地址。"
+    },
+    {
+      "question": "在 Apple TV 上可以使用 Stash 吗？",
+      "answer": "可以。Stash 官方提供 tvOS 版本，支持通过 iCloud 或局域网同步配置，非常适合在 Apple TV 上解锁流媒体内容。"
+    },
+    {
+      "question": "机场每次更新订阅，我自定义的分流规则会被覆盖吗？",
+      "answer": "如果直接修改了机场下载的配置文件，更新订阅时确实会被覆盖。正确做法是使用 Stash 的“覆写（Override）”功能挂载自定义规则，这样更新订阅时自定义配置会自动保留。"
+    },
+    {
+      "question": "开启 Stash 后部分局域网设备或公司内网打不开怎么办？",
+      "answer": "可以在覆写或配置文件的 `dns.fake-ip-filter` 中加入内网域名，并将内网网段（如 192.168.0.0/16、10.0.0.0/8）设为 DIRECT 直连规则。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

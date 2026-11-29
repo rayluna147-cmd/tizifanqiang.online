@@ -1,0 +1,77 @@
+---
+interface Props {
+  items: { question: string; answer: string }[];
+  title?: string;
+}
+
+const { items, title = '常见问题 FAQ' } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="faq-block">
+    <h2>{title}</h2>
+    <div class="faq-list">
+      {items.map((item) => (
+        <details class="faq-item">
+          <summary>{item.question}</summary>
+          <p>{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .faq-block {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--tizi-border);
+  }
+
+  .faq-block h2 {
+    margin: 0 0 18px;
+    font-size: 22px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background-color: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-sm);
+    padding: 16px 20px;
+  }
+
+  .faq-item summary {
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .faq-item summary::after {
+    content: '+';
+    font-family: var(--font-mono);
+    color: var(--tizi-copper);
+    font-size: 18px;
+  }
+
+  .faq-item[open] summary::after {
+    content: '−';
+  }
+
+  .faq-item p {
+    margin: 12px 0 0;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--tizi-slate);
+  }
+</style>

@@ -1,0 +1,307 @@
+---
+---
+
+<div class="search-modal" data-search-modal hidden role="dialog" aria-modal="true" aria-label="站内搜索">
+  <div class="search-dialog">
+    <div class="search-head">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M13.5 13.5L17.5 17.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="search"
+          data-search-input
+          placeholder="搜索机场品牌、Clash、小火箭、中转、原生 IP、Windows……"
+          autocomplete="off"
+        />
+      </div>
+      <button type="button" class="search-close" data-close-search>ESC</button>
+    </div>
+
+    <div class="search-body" data-search-results>
+      <div class="search-empty">
+        <p>输入关键词检索全站文章、客户端百科、线路专题与品牌档案。</p>
+        <div class="search-hints">
+          <button type="button" data-search-hint="梯子推荐">梯子推荐</button>
+          <button type="button" data-search-hint="Clash Verge Rev">Clash Verge Rev</button>
+          <button type="button" data-search-hint="Shadowrocket">Shadowrocket</button>
+          <button type="button" data-search-hint="中转机场">中转机场</button>
+          <button type="button" data-search-hint="原生 IP">原生 IP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .search-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: rgba(11, 18, 26, 0.76);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 88px 18px 24px;
+  }
+
+  .search-modal[hidden] {
+    display: none;
+  }
+
+  .search-dialog {
+    width: 100%;
+    max-width: 680px;
+    background-color: var(--tizi-white);
+    color: var(--tizi-ink);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--tizi-border);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .search-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--tizi-border);
+  }
+
+  .search-input-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--tizi-muted);
+  }
+
+  .search-input-wrap input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: var(--tizi-ink);
+    background: transparent;
+  }
+
+  .search-close {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 5px 9px;
+    border-radius: 4px;
+    border: 1px solid var(--tizi-border);
+    background: var(--tizi-paper);
+    color: var(--tizi-slate);
+  }
+
+  .search-body {
+    max-height: 62vh;
+    overflow-y: auto;
+    padding: 18px;
+  }
+
+  .search-empty p {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: var(--tizi-muted);
+  }
+
+  .search-hints {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .search-hints button {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--tizi-border);
+    background: var(--tizi-paper);
+    color: var(--tizi-ink);
+    font-size: 13px;
+  }
+
+  .search-hints button:hover {
+    border-color: var(--tizi-glacier-strong);
+  }
+
+  :global(.pf-result) {
+    display: block;
+    padding: 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--tizi-border);
+    margin-bottom: 10px;
+    background: var(--tizi-paper-elevated);
+  }
+
+  :global(.pf-result:hover) {
+    border-color: var(--tizi-glacier-strong);
+    background: var(--tizi-white);
+  }
+
+  :global(.pf-title) {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--tizi-ink);
+  }
+
+  :global(.pf-excerpt) {
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--tizi-slate);
+    line-height: 1.55;
+  }
+
+  :global(.pf-excerpt mark) {
+    background: rgba(157, 198, 218, 0.35);
+    color: var(--tizi-ink);
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+</style>
+
+<script>
+  let pagefind: any = null;
+  let fallbackIndex: any[] | null = null;
+  const modal = document.querySelector('[data-search-modal]') as HTMLElement | null;
+  const input = document.querySelector('[data-search-input]') as HTMLInputElement | null;
+  const resultsEl = document.querySelector('[data-search-results]') as HTMLElement | null;
+
+  async function ensurePagefind() {
+    if (pagefind) return pagefind;
+    try {
+      const pfPath = '/pagefind/pagefind.js';
+      pagefind = await import(/* @vite-ignore */ pfPath);
+      await pagefind.init();
+      return pagefind;
+    } catch {
+      return null;
+    }
+  }
+
+  async function ensureFallbackIndex() {
+    if (fallbackIndex) return fallbackIndex;
+    try {
+      const res = await fetch('/search-index.json');
+      if (!res.ok) return null;
+      fallbackIndex = await res.json();
+      return fallbackIndex;
+    } catch {
+      return null;
+    }
+  }
+
+  async function runSearch(query: string) {
+    if (!resultsEl) return;
+    const q = query.trim();
+    if (!q) return;
+
+    const pf = await ensurePagefind();
+    if (pf) {
+      const search = await pf.search(q);
+      if (!search.results.length) {
+        resultsEl.innerHTML = `<p style="font-size:14px;color:var(--tizi-muted);">未找到与「${q}」相关的结果，请尝试更换关键词。</p>`;
+        return;
+      }
+      const items = await Promise.all(search.results.slice(0, 10).map((r: any) => r.data()));
+      resultsEl.innerHTML = items
+        .map(
+          (item: any) => `
+            <a class="pf-result" href="${item.url}">
+              <div class="pf-title">${item.meta?.title || item.url}</div>
+              <div class="pf-excerpt">${item.excerpt || ''}</div>
+            </a>
+          `
+        )
+        .join('');
+      return;
+    }
+
+    const index = await ensureFallbackIndex();
+    if (!index) {
+      resultsEl.innerHTML = `<p style="font-size:14px;color:var(--tizi-muted);">搜索索引加载失败，你也可以通过 <a href="/sitemap/" style="text-decoration:underline;">网站地图</a> 浏览全部页面。</p>`;
+      return;
+    }
+
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    const matched = index
+      .filter((item) => {
+        const hay = `${item.title} ${item.category} ${item.excerpt} ${item.keywords}`.toLowerCase();
+        return terms.every((t) => hay.includes(t));
+      })
+      .slice(0, 12);
+
+    if (!matched.length) {
+      resultsEl.innerHTML = `<p style="font-size:14px;color:var(--tizi-muted);">未找到与「${q}」相关的结果，请尝试更换关键词。</p>`;
+      return;
+    }
+
+    resultsEl.innerHTML = matched
+      .map(
+        (item) => `
+          <a class="pf-result" href="${item.url}">
+            <div class="pf-title">${item.title} <span style="font-size:12px;font-weight:500;color:var(--tizi-copper);margin-left:6px;">${item.category}</span></div>
+            <div class="pf-excerpt">${item.excerpt}</div>
+          </a>
+        `
+      )
+      .join('');
+  }
+
+  function openSearch(initialQuery = '') {
+    if (!modal || !input) return;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    input.value = initialQuery;
+    input.focus();
+    if (initialQuery) runSearch(initialQuery);
+  }
+
+  function closeSearch() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-search]').forEach((btn) => {
+    btn.addEventListener('click', () => openSearch());
+  });
+
+  document.querySelectorAll('[data-hero-search-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const field = form.querySelector('input') as HTMLInputElement | null;
+      openSearch(field?.value || '');
+    });
+  });
+
+  document.querySelector('[data-close-search]')?.addEventListener('click', closeSearch);
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeSearch();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal && !modal.hidden) closeSearch();
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  let timer: number | undefined;
+  input?.addEventListener('input', () => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => runSearch(input.value), 160);
+  });
+
+  document.querySelectorAll('[data-search-hint]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const q = btn.getAttribute('data-search-hint') || '';
+      if (input) input.value = q;
+      runSearch(q);
+    });
+  });
+</script>

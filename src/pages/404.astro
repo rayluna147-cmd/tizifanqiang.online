@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title={`页面未找到 (404)｜${SITE.name}`}
+  description="抱歉，你访问的页面不存在或已移动。"
+  noindex={true}
+>
+  <section class="section-light" style="padding: 120px 0;">
+    <div class="container-narrow" style="text-align: center;">
+      <div class="mono" style="font-size: 14px; color: var(--tizi-copper); margin-bottom: 12px;">HTTP 404</div>
+      <h1 style="margin: 0 0 14px; font-size: 36px;">未找到该页面</h1>
+      <p style="margin: 0 0 28px; color: var(--tizi-slate);">你访问的地址可能已调整，建议返回首页或通过网站地图查找。</p>
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="/" class="btn btn-ink">返回首页</a>
+        <a href="/sitemap/" class="btn btn-ghost-light">查看网站地图</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

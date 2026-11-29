@@ -1,0 +1,99 @@
+{
+  "name": "Clash Meta",
+  "slug": "clash-meta",
+  "shortTitle": "现已更名为 Mihomo 的社区内核",
+  "category": "代理内核",
+  "entityType": "内核",
+  "maintenanceStatus": "社区维护",
+  "replacementNote": "Clash Meta 项目已正式更名为 Mihomo，核心代码与新版本发布均在 Mihomo 名称下持续维护。",
+  "summary": "Clash Meta 是在原版 Clash 基础上发展出的社区开源内核分支，大幅扩展了协议支持（如 VLESS、Hysteria2、TUIC、Reality）与 DNS 分流能力，后更名为 Mihomo。",
+  "systems": ["Windows", "macOS", "Linux", "Android", "OpenWrt"],
+  "features": [
+    "向下兼容绝大多数标准 Clash YAML 配置文件",
+    "引入 VLESS、Reality、Hysteria2、TUIC、Sniffing 域名嗅探等现代特性",
+    "本身属于命令行内核，普通用户通常通过 Clash Verge Rev、FlClash 等图形客户端调用"
+  ],
+  "officialRepo": "https://github.com/MetaCubeX/mihomo",
+  "downloadChannel": "普通用户无需单独下载内核，直接安装内置 Mihomo 内核的 Clash Verge Rev 即可。",
+  "supportedFormats": ["Clash YAML", "Mihomo YAML"],
+  "supportedProtocols": ["Shadowsocks", "VMess", "VLESS", "Trojan", "Hysteria2", "TUIC", "WireGuard"],
+  "quickStart": [
+    "理解概念：Clash Meta / Mihomo 是“发动机（内核）”，Clash Verge Rev 是“操作界面（客户端）”",
+    "当机场提示“请使用支持 Meta 内核的客户端”时，选择 Clash Verge Rev、Stash 或 sing-box 兼容方案即可"
+  ],
+  "sections": [
+    {
+      "heading": "从 Clash Meta 到 Mihomo 的演变背景",
+      "body": [
+        "在原版 Clash 活跃时期，由于原版开源分支对 VLESS 等新协议持保守态度，且部分高级功能（如 TUN 模式与规则集）仅存在于闭源的 Premium 分支中，MetaCubeX 社区基于原版代码发起了开源分支 Clash Meta，目标是把现代代理协议与高级分流特性完全开源化。",
+        "2023 年底原版 Clash 生态归档停更后，Clash Meta 正式更名为 Mihomo，成为延续 Clash YAML 生态的主力内核。因此你在许多机场文档、客户端设置项或路由器插件中看到的“Clash Meta 内核”和“Mihomo 内核”，本质上指的是同一条技术脉络。"
+      ],
+      "bullets": [
+        "更名前称 Clash Meta（MetaCubeX/Clash.Meta），更名后称 Mihomo（MetaCubeX/mihomo）",
+        "完整开源了原本受限于 Premium 分支的 TUN、Rule-Providers 与 GeoSite 等能力",
+        "成为原版 Clash 停更后，绝大多数桌面、移动与软路由客户端的默认内核"
+      ]
+    },
+    {
+      "heading": "相比原版 Clash 的核心能力跃升",
+      "body": [
+        "Clash Meta 最受用户欢迎的改进在于协议栈的全面现代化。它率先在 Clash 体系内引入了 VLESS（含 XTLS-Vision 与 Reality）、Hysteria / Hysteria2、TUIC、WireGuard 以及 Shadowsocks 2022 等协议，使机场可以在不放弃 Clash 订阅格式的前提下部署抗封锁能力更强、延迟更低的新节点。",
+        "在分流与 DNS 层面，Clash Meta 引入了域名嗅探（Sniffer）、增强版 Fake-IP 过滤、GeoSite/GeoIP 规则集以及更灵活的进程名/子规则匹配，大幅提升了流媒体解锁、海外 AI 服务分流与复杂网络环境下的稳定性。"
+      ],
+      "bullets": [
+        "协议覆盖：支持 VLESS Reality、Hysteria2、TUIC、WireGuard 等现代协议",
+        "智能嗅探：Sniffer 可从加密流量握手信息中提取真实域名，减少纯 IP 连接导致的误分流",
+        "向下兼容：绝大多数老牌机场的标准 Clash YAML 订阅无需改动即可直接运行"
+      ]
+    },
+    {
+      "heading": "普通用户如何正确使用 Clash Meta",
+      "body": [
+        "新手最常见的误区是去网上搜索“Clash Meta 电脑版下载”，结果下载到一个没有图形界面的命令行可执行文件，双击后一闪而过不知道怎么用。实际上，Clash Meta / Mihomo 是纯后台运行的代理内核，普通用户并不需要单独下载和手动配置它。",
+        "正确的使用方式是直接安装已经内置了 Mihomo 内核的图形客户端：Windows / macOS / Linux 桌面端推荐使用 Clash Verge Rev 或 FlClash；Android 端可使用 Clash Meta for Android（CMFA）或 FlClash；软路由用户可在 OpenClash 中选择 Meta/Mihomo 内核。"
+      ],
+      "bullets": [
+        "内核 = 发动机，客户端 = 带方向盘和仪表盘的整车，普通用户只需安装客户端",
+        "桌面端直接安装 Clash Verge Rev，默认即内置并启用 Mihomo 内核",
+        "仅在服务器无界面部署或自行维护软路由脚本时，才需要单独下载内核二进制文件"
+      ]
+    },
+    {
+      "heading": "与 Mihomo、sing-box 的关系与选型建议",
+      "body": [
+        "在日常选型中，你可以把“Clash Meta”直接等同于“Mihomo 的旧称”。如果某个机场提示“本订阅需要 Clash Meta 内核”，只要你的客户端内置的是较新版本的 Mihomo 内核，就可以放心导入使用。",
+        "与另一大新兴开源内核 sing-box 相比，Clash Meta / Mihomo 的最大优势在于对庞大 Clash 订阅生态的原生兼容；而 sing-box 则以 JSON 配置和极致精简的跨平台架构见长。对普通用户而言，如果机场主打 Clash 订阅，选 Mihomo 生态客户端最省心。"
+      ],
+      "bullets": [
+        "机场提供 Clash / Meta 订阅：优先选择基于 Mihomo 内核的 Clash Verge Rev、FlClash 或 Stash",
+        "机场提供 sing-box 订阅或追求极简多协议工具：可考虑 sing-box 系客户端或 v2rayN",
+        "遇到旧教程提及 Clash Meta 时，直接按当前 Mihomo 对应版本操作即可"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "clash-meta-vs-mihomo",
+    "clash-client-encyclopedia",
+    "clash-verge-rev-guide",
+    "multi-platform-client-selection-guide"
+  ],
+  "faq": [
+    {
+      "question": "Clash Meta 和 Mihomo 有什么区别？",
+      "answer": "两者是同一个项目的不同时期名称。Clash Meta 在 2023 年底更名为 Mihomo，技术路线与配置语法保持延续。"
+    },
+    {
+      "question": "为什么我下载的 Clash Meta 打开后是黑框一闪而过？",
+      "answer": "因为 Clash Meta / Mihomo 是命令行内核程序，没有图形界面。普通桌面用户请直接安装内置该内核的 Clash Verge Rev 客户端。"
+    },
+    {
+      "question": "机场说需要“Meta 内核”，旧版 Clash for Windows 能用吗？",
+      "answer": "不能完整使用。旧版 Clash for Windows 默认搭载原版停更内核，遇到 VLESS、Hysteria2 等节点会报错或无法连接，建议直接换用 Clash Verge Rev。"
+    },
+    {
+      "question": "Clash Meta 订阅和普通 Clash 订阅格式一样吗？",
+      "answer": "都是 YAML 格式，且 Mihomo 向下兼容普通 Clash 订阅；但包含 Reality、Hysteria2 等新协议字段的 Meta 订阅，无法在已停更的原版 Clash 内核中解析。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

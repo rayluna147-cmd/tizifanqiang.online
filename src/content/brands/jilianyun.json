@@ -1,0 +1,56 @@
+{
+  "name": "极连云",
+  "englishName": "JiLianYun",
+  "slug": "jilianyun",
+  "summary": "18 元档位里非常稳妥的第二选择：折前 18 元/月配 100GB 流量，叠加优惠码 JLY888 后入手压力很小。适合希望控制预算在 20 元以内、又不想被 50GB 小流量束手束脚的日常主力用户。",
+  "officialUrl": null,
+  "affiliateUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+  "couponCode": "JLY888",
+  "rankOrder": 2,
+  "featured": true,
+  "status": "published",
+  "startingPriceDisplay": "¥18/月起（折前 · 100GB）",
+  "plans": [
+    {
+      "id": "jly-monthly-100",
+      "name": "标准月付套餐",
+      "billingCycle": "月付",
+      "priceCny": 18,
+      "priceDisplay": "¥18/月（折前，优惠码 JLY888）",
+      "trafficGb": 100,
+      "trafficDisplay": "100 GB/月",
+      "deviceLimit": "以官网最新说明为准",
+      "speedLimit": "以官网最新说明为准",
+      "notes": "百 G 流量入门档，折前单 GB ¥0.18，适合作为主力或双主力之一"
+    }
+  ],
+  "supportedSystems": ["Windows", "macOS", "Android", "iOS"],
+  "compatibleClients": ["Clash Verge Rev", "Shadowrocket", "Quantumult X", "Stash", "v2rayN", "v2rayNG"],
+  "lineFeatures": ["百 G 实用档", "均衡日常定位"],
+  "ipTypes": ["以官网节点标注为准"],
+  "protocols": ["主流订阅协议（兼容 Mihomo / 小火箭）"],
+  "pros": [
+    "折前 18 元拿到 100GB，单 GB ¥0.18，在六家中位居第二梯队前列",
+    "支持优惠码 JLY888，月付试错门槛低",
+    "100GB 容量刚好覆盖多数上班族和学生的整月日常需求"
+  ],
+  "cons": [
+    "同为 18 元折前价，基础流量比第一位光年梯少 20GB"
+  ],
+  "suitableFor": ["日常办公与学习", "百 G 流量需求用户", "主力备选方案"],
+  "testRecords": [],
+  "sources": [
+    {
+      "title": "梯子研究所品牌档案收录",
+      "type": "provider"
+    }
+  ],
+  "lastVerifiedAt": "2026-11-29",
+  "faq": [
+    {
+      "question": "极连云和光年梯怎么选？",
+      "answer": "两家折前起步价都是 18 元/月。光年梯流量多 20GB（120GB vs 100GB），所以排在第一；如果你习惯准备两家互为主备，极连云（优惠码 JLY888）是顺位最靠前的搭配。"
+    }
+  ],
+  "relatedArticles": ["2026-tizi-recommendation-guide", "airport-recommendation-complete-guide"]
+}

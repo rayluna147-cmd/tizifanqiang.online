@@ -1,0 +1,116 @@
+{
+  "name": "Quantumult X",
+  "slug": "quantumult-x",
+  "shortTitle": "圈 X｜iOS 进阶网络工具与分流客户端",
+  "category": "iOS 客户端",
+  "entityType": "客户端",
+  "maintenanceStatus": "活跃维护",
+  "summary": "Quantumult X（简称圈 X）是面向进阶用户的 iOS/iPadOS 网络代理与流量调试工具，以强大的分流策略、重写（Rewrite）与脚本能力著称。",
+  "systems": ["iOS", "iPadOS", "macOS（Apple Silicon）"],
+  "features": [
+    "高度灵活的策略组与远程分流规则（Filter Remote）管理",
+    "支持 MitM、HTTP 重写与 JavaScript 任务脚本，适合高阶定制需求",
+    "界面信息密度清晰，支持多机场订阅并行管理"
+  ],
+  "officialRepo": null,
+  "downloadChannel": "使用非中国大陆地区 Apple ID 在苹果官方 App Store 购买下载。",
+  "supportedFormats": ["Quantumult X 订阅", "通用节点订阅（部分需转换）"],
+  "supportedProtocols": ["Shadowsocks", "SSR", "VMess", "VLESS（视版本）", "Trojan"],
+  "quickStart": [
+    "在 App Store 购买安装 Quantumult X",
+    "进入右下角风车图标 -> 节点 -> 资源 -> 点击右上角添加机场提供的圈 X 订阅链接",
+    "按需配置远程分流规则并在主界面开启代理开关"
+  ],
+  "sections": [
+    {
+      "heading": "软件定位与适用人群",
+      "body": [
+        "Quantumult X（圈内简称“圈 X”）是 iOS 平台上极具代表性的进阶网络调试与代理客户端。相比于主打极简导入的 Shadowrocket，圈 X 更像一套可高度编程的个人流量工作台，允许用户精细控制每一条域名的走向、自定义策略组图标，并通过重写与脚本扩展额外能力。",
+        "因此，它最适合对网络分流有清晰需求、愿意花十几分钟理解配置文件结构的进阶用户。例如需要按地区拆分流媒体、AI 服务与办公流量，或者希望在手机端查看实时请求日志、排查特定接口网络状态的用户，都能从圈 X 的可视化设计中获得极高效率。"
+      ],
+      "bullets": [
+        "适合精细分流用户：支持多级策略组、按延迟自动选优（url-latency-benchmark）与自定义图标",
+        "适合网络调试与极客玩家：内置抓包记录、HTTP 重写（Rewrite）、MitM 与定时任务脚本框架",
+        "适合多机场并行管理：可在同一套分流体系下自由筛选、过滤并组合不同机场的节点"
+      ]
+    },
+    {
+      "heading": "正版获取与安全防坑指南",
+      "body": [
+        "Quantumult X 同样需要通过非中国大陆地区的 Apple ID 在官方 App Store 购买下载，采用一次买断制（美区售价通常为 7.99 美元）。虽然价格高于 Shadowrocket，但其长期维护稳定，且支持在 Apple Silicon 芯片的 Mac 上直接安装运行。",
+        "在使用圈 X 的进阶功能时，安全意识尤为重要。由于它支持远程重写规则、JavaScript 脚本与 MitM 证书，切勿随意导入来源不明的第三方全量配置或脚本链接，避免恶意重写劫持敏感请求或泄露 Cookie 与账号凭证。"
+      ],
+      "bullets": [
+        "通过官方 App Store 正版购买，切勿在系统 iCloud 登录陌生共享账号",
+        "谨慎开启 MitM：仅对可信域名启用并妥善保管本地生成的 CA 证书，不要导入他人提供的私钥",
+        "优先使用知名开源社区维护的分流规则，导入前养成先查看配置文件内容的习惯"
+      ]
+    },
+    {
+      "heading": "订阅导入与分流模式详解",
+      "body": [
+        "圈 X 的配置核心分为三大模块：节点资源（server_remote）、分流规则（filter_remote）与重写规则（rewrite_remote）。导入机场订阅时，点击右下角风车图标，进入“节点 -> 资源”，新增一条记录并粘贴机场提供的 Quantumult X 专用订阅链接，开启“资源解析器”开关可大幅提升对通用订阅的兼容性。",
+        "在主界面右下角长按彩色风车图标，可以快速切换三种运行模式：黄色的“全部直连”、蓝色的“全部代理”以及彩色的“规则分流”。日常使用应保持彩色分流模式，并结合远程分流规则将国内外流量、流媒体与 AI 服务精准划分到对应的策略组。"
+      ],
+      "bullets": [
+        "规则分流（彩色风车，推荐）：严格按 [filter_local] 与 [filter_remote] 规则匹配流量去向",
+        "全部代理（蓝色风车）：所有流量统一走选定节点，适合临时排障或全局测试",
+        "全部直连（黄色风车）：所有流量直连本地网络，但保留本地监听与部分脚本能力",
+        "资源解析器：当机场仅提供通用订阅或 Clash 订阅时，可在节点资源设置中配合解析器完成格式适配"
+      ]
+    },
+    {
+      "heading": "进阶配置与排障要点",
+      "body": [
+        "圈 X 的强大之处在于高度可定制的配置文件（quantumult-x.conf）。用户可以在“配置文件 -> 编辑”中统一管理 DNS 服务器、分流策略组与节点关键词过滤（例如用正则自动将香港、日本、美国节点归入不同分组），无需每次机场更新节点后手动重新勾选。",
+        "遇到节点导入为空或无法连接时，最常见的原因是订阅格式不匹配或机场启用了圈 X 暂未支持的新型传输协议（如部分版本的 Hysteria2 / TUIC）。此时应先检查“网络活动”日志中的报错信息，确认是 DNS 解析失败、TLS 握手超时还是节点协议不兼容。"
+      ],
+      "bullets": [
+        "利用“网络活动”排障：实时查看每个请求命中的规则与出站节点，快速定位误分流或断流原因",
+        "合理配置 DNS：在 [dns] 段中指定国内与海外 DNS，并避免与机场内置 DNS 策略冲突",
+        "定期备份配置：在“配置文件 -> 下载/同步”中利用 iCloud 备份配置，重装或换机时一键还原"
+      ]
+    },
+    {
+      "heading": "与同平台其他客户端对比",
+      "body": [
+        "在 iOS 进阶客户端阵营中，Quantumult X 常与 Stash 和 Shadowrocket 形成三足鼎立。相比 Shadowrocket，圈 X 的界面策略展示更直观、重写与脚本生态更成熟，但在 Hysteria2、TUIC 等前沿协议的支持节奏上通常不如 Shadowrocket 与 Stash 激进。",
+        "相比 Stash，圈 X 使用自有的 INI 风格配置语法，与桌面端 Clash YAML 不互通；如果你更看重和电脑端 Clash Verge Rev 保持同一套配置与订阅习惯，Stash 会更省心；如果你偏爱圈 X 独特的交互逻辑与强大的脚本重写体系，它依然是 iOS 端的经典标杆。"
+      ],
+      "bullets": [
+        "对比 Shadowrocket：圈 X 胜在策略组美观度、网络调试日志与重写脚本能力；小火箭胜在价格更低、协议覆盖更全",
+        "对比 Stash：圈 X 拥有更成熟的脚本与重写生态；Stash 胜在原生兼容 Clash YAML、支持 tvOS 与现代 UDP 协议",
+        "选购建议：若机场主力协议为 Shadowsocks / VMess / Trojan 且你有自定义分流与脚本需求，圈 X 非常契合"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "quantumult-x-vs-stash",
+    "shadowrocket-complete-guide",
+    "multi-platform-client-selection-guide",
+    "subscription-connection-troubleshooting"
+  ],
+  "faq": [
+    {
+      "question": "新手应该选 Shadowrocket 还是 Quantumult X？",
+      "answer": "如果只需要稳定导入订阅、快速分流，Shadowrocket 更省心；如果你需要自定义策略图标、复杂分流规则与脚本重写功能，Quantumult X 更有优势。"
+    },
+    {
+      "question": "为什么机场的订阅链接导入 Quantumult X 后看不到节点？",
+      "answer": "常见原因有两个：一是复制了 Clash YAML 链接而非 Quantumult X 专用订阅；二是机场节点全部使用了当前圈 X 版本尚未支持的协议（如 Hysteria2）。请先更换为圈 X 订阅或开启资源解析器测试。"
+    },
+    {
+      "question": "圈 X 的三种风车颜色分别代表什么模式？",
+      "answer": "彩色风车代表“规则分流”（日常推荐），蓝色风车代表“全部代理”，黄色风车代表“全部直连”。长按右下角风车图标即可快速切换。"
+    },
+    {
+      "question": "配置了远程分流规则后，怎么确认某个 App 走的是直连还是代理？",
+      "answer": "打开圈 X 主界面顶部的“网络活动”图标，切换到目标 App 刷新一下再返回查看请求记录，即可清晰看到每个域名命中的具体规则与出站节点。"
+    },
+    {
+      "question": "Quantumult X 支持在 Mac 上使用吗？",
+      "answer": "支持在搭载 Apple Silicon（M1/M2/M3/M4 等）芯片的 Mac 上通过 App Store 直接下载安装 iPad 版运行，但暂不支持 Intel 芯片 Mac。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

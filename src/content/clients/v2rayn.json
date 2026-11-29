@@ -1,0 +1,116 @@
+{
+  "name": "v2rayN",
+  "slug": "v2rayn",
+  "shortTitle": "经典的开源桌面多内核代理客户端",
+  "category": "多平台客户端",
+  "entityType": "客户端",
+  "maintenanceStatus": "活跃维护",
+  "summary": "v2rayN 是一款历史悠久、社区活跃度极高的开源图形客户端，以 Windows 平台起家并已扩展支持跨平台桌面环境，支持灵活切换 Xray-core、sing-box 等多种代理内核。",
+  "systems": ["Windows", "Linux", "macOS（新版跨平台分支）"],
+  "features": [
+    "完全开源免费，支持 Xray-core、sing-box 等多内核自由切换",
+    "原生支持 V2Ray/Xray 通用订阅、单节点分享链接批量导入与真连接测速",
+    "支持自定义路由规则集、TUN 模式与局域网共享代理"
+  ],
+  "officialRepo": "https://github.com/2dust/v2rayN",
+  "downloadChannel": "GitHub 2dust/v2rayN Releases 官方发布页（Windows 新手建议选择包含核心的 With-Core 压缩包）。",
+  "supportedFormats": ["通用 Base64 订阅", "V2Ray / Xray 链接", "sing-box JSON"],
+  "supportedProtocols": ["VMess", "VLESS", "Shadowsocks", "Trojan", "Hysteria2", "TUIC", "WireGuard"],
+  "quickStart": [
+    "从 GitHub Releases 下载并解压至不含中文路径的目录，运行 v2rayN.exe",
+    "在顶部菜单“订阅分组 -> 订阅分组设置”中添加机场提供的通用订阅链接",
+    "点击“订阅分组 -> 更新全部订阅（不通过代理）”，选中节点后在底部启用“自动配置系统代理”"
+  ],
+  "sections": [
+    {
+      "heading": "软件定位与适用人群",
+      "body": [
+        "v2rayN 是 Windows 桌面端最具代表性的开源代理客户端之一，由开发者 2dust 长期维护。它最初作为 V2Ray / Xray 的图形界面外壳诞生，经过多年演进已经成长为支持多内核（Xray-core、sing-box 等）并向 Linux、macOS 延伸的跨平台桌面工具。",
+        "与侧重图形化策略卡片的 Clash 系列不同，v2rayN 采用直观的节点列表视图与高密度的参数管理界面。无论是使用机场提供的通用订阅，还是自己搭建 VLESS Reality、Hysteria2、TUIC 等单节点分享链接，v2rayN 都能快速导入、批量真连接测速并精细控制底层内核参数，因此深受 Windows 老用户、开发者与自建节点玩家的喜爱。"
+      ],
+      "bullets": [
+        "适合自建节点与折腾玩家：原生支持单节点分享链接、二维码扫描与剪贴板批量导入，编辑节点参数极方便",
+        "适合 Windows 主力用户：体积轻量、资源占用低、社区教程极其丰富，兼容性历经多年验证",
+        "适合多内核需求用户：可在设置中为不同协议分别指定 Xray-core 或 sing-box 作为底层驱动内核"
+      ]
+    },
+    {
+      "heading": "正版获取与安全防坑指南",
+      "body": [
+        "v2rayN 完全开源免费，唯一的官方发布渠道是 GitHub 仓库 `2dust/v2rayN` 的 Releases 页面。搜索“v2rayN 官网”时，搜索引擎前列常出现大量仿冒下载站或夹带捆绑软件的第三方打包站，务必警惕，切勿从不明网盘或广告链接下载。",
+        "在 Windows Releases 页面中，文件通常分为完整版（包含内核，如 `v2rayN-windows-64-With-Core.zip`）与精简版（不含内核）。新手务必下载带有 `With-Core` 或完整整合字样的压缩包，并解压到纯英文路径（例如 `D:\\Tools\\v2rayN`），避免放在桌面或含中文、空格的路径导致内核启动失败。"
+      ],
+      "bullets": [
+        "唯一官方来源：GitHub 2dust/v2rayN Releases，不收费、无会员、无广告",
+        "解压路径规范：务必解压后再运行，不要在压缩包预览窗口中直接双击 v2rayN.exe",
+        "运行库依赖：若双击无反应，请确认系统已安装对应版本的 .NET Desktop Runtime（官方整合包通常已自带）"
+      ]
+    },
+    {
+      "heading": "订阅导入与分流模式详解",
+      "body": [
+        "导入机场订阅时，请先在机场后台复制“通用订阅”或“V2Ray 订阅”链接（不要复制 Clash YAML 链接）。打开 v2rayN，点击顶部菜单“订阅分组 -> 订阅分组设置 -> 添加”，填入别名与订阅地址保存，然后点击“订阅分组 -> 更新全部订阅（不通过代理）”即可拉取节点列表。",
+        "v2rayN 的网络接管分为“系统代理”和“路由模式”两个维度。底部状态栏的“系统代理”通常选择“自动配置系统代理”，让浏览器和常规桌面软件自动走本地代理端口；而右侧的“路由”则决定国内外分流逻辑，日常推荐使用“绕过大陆（V4-绕过大陆）”规则集，实现国内网站直连、海外网站走代理。"
+      ],
+      "bullets": [
+        "自动配置系统代理：日常推荐，自动设置 Windows 系统代理，适合 Chrome、Edge 等浏览器与常规软件",
+        "TUN 模式：接管整机虚拟网卡流量，适合终端命令行、不支持系统代理的桌面软件或游戏客户端（需管理员权限）",
+        "绕过大陆路由（推荐）：国内 IP 与域名直连，海外流量走选定节点，兼顾国内访问速度与海外连通性",
+        "全局路由：所有流量强制走代理节点，仅在特定网站规则漏判或排障测试时临时切换"
+      ]
+    },
+    {
+      "heading": "进阶配置与排障要点",
+      "body": [
+        "导入节点后，不要只看默认的 TCP 延迟（Tcping），建议按 `Ctrl+A` 全选节点后右键选择“测试服务器真连接延迟（RealPing）”。真连接测试会实际通过节点访问测试网址，能够准确筛选出真正可用、无阻断的优质节点。",
+        "遇到“已开启系统代理但浏览器打不开网页”时，优先查看主界面底部的日志信息栏。常见原因包括：本地系统时间与标准时间误差超过 1 分钟导致 VMess / TLS 握手失败、系统防火墙拦截了 Xray / sing-box 内核进程、或者浏览器安装了冲突的代理插件（如 SwitchyOmega 指向了错误端口）。"
+      ],
+      "bullets": [
+        "端口冲突排查：默认本地混合代理端口通常为 10808，若与其他代理软件同时运行会产生端口占用报错",
+        "开启 TUN 模式注意：需以管理员身份运行 v2rayN，且开启 TUN 后建议将系统代理设为“清除系统代理”避免重复代理",
+        "内核与规则更新：定期在“检查更新”中更新 geoip / geosite 规则文件与 Xray / sing-box 内核以保持最佳兼容性"
+      ]
+    },
+    {
+      "heading": "与同平台其他客户端对比",
+      "body": [
+        "在 Windows 平台上，v2rayN 与 Clash Verge Rev 是最主流的两大开源选择。两者的核心差异在于配置范式：v2rayN 以“节点列表 + 内置路由规则”为核心，对通用 Base64 订阅、自建单节点和多内核切换极其友好；而 Clash Verge Rev 以“Clash YAML 配置文件 + 策略组”为核心，更适合直接套用机场预制好的精细化分流策略。",
+        "如果你的机场主打 Clash 订阅，且你希望不用手动挑节点、直接按地区自动测速切换流媒体和 AI 分组，Clash Verge Rev 会更省心；如果你习惯自己挑选单节点、经常使用自建 Xray / sing-box 节点，或偏爱轻量透明的传统列表交互，v2rayN 依然是无可替代的经典工具。"
+      ],
+      "bullets": [
+        "对比 Clash Verge Rev：v2rayN 胜在通用订阅/自建节点管理与多内核自由切换；Clash Verge Rev 胜在 Clash 策略组可视化与开箱即用的精细分流",
+        "对比 sing-box 原生命令行：v2rayN 提供了完整的图形化配置与测速界面，大幅降低 sing-box 内核的使用门槛",
+        "多端搭配建议：Windows 用 v2rayN + Android 用 v2rayNG + iOS 用 Shadowrocket，三端可共用同一条通用订阅链接"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "v2rayn-windows-guide",
+    "v2rayng-android-guide",
+    "multi-platform-client-selection-guide",
+    "subscription-connection-troubleshooting"
+  ],
+  "faq": [
+    {
+      "question": "Windows 上选 Clash Verge Rev 还是 v2rayN？",
+      "answer": "如果机场主打 Clash 订阅、看重直观的策略组与可视化界面，优先选 Clash Verge Rev；如果你习惯通用节点列表、多内核切换或自建 Xray/sing-box 节点，v2rayN 非常顺手。"
+    },
+    {
+      "question": "v2rayN 更新订阅提示失败或超时怎么办？",
+      "answer": "先尝试“更新全部订阅（不通过代理）”；如果机场订阅域名在本地网络被干扰，可先连接一个可用节点，再使用“更新全部订阅（通过代理）”拉取最新节点，或检查机场官网是否更换了最新订阅域名。"
+    },
+    {
+      "question": "为什么 v2rayN 开启后浏览器能上外网，但命令行终端（Git/npm）连不上？",
+      "answer": "命令行工具默认不读取 Windows 系统代理设置。你可以选择开启 v2rayN 底部的“TUN 模式”接管全局流量，或在终端中手动配置 `http_proxy` 与 `https_proxy` 指向 v2rayN 的本地混合端口（默认 10808）。"
+    },
+    {
+      "question": "v2rayN 可以直接导入 Clash 订阅链接吗？",
+      "answer": "v2rayN 主要针对通用 Base64 订阅与 V2Ray/Xray/sing-box 链接设计，不建议直接导入标准 Clash YAML 链接。请在机场后台复制“通用订阅”或“V2Ray 订阅”地址。"
+    },
+    {
+      "question": "软件退出后发现国内网页也打不开了怎么恢复？",
+      "answer": "这是由于异常退出（如强制杀进程或断电）导致 Windows 系统代理未被清除。重新打开 v2rayN 后再正常右键托盘退出，或在 Windows“设置 -> 网络和 Internet -> 代理”中手动关闭“使用代理服务器”即可恢复。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

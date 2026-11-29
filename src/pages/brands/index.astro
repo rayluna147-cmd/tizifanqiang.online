@@ -1,0 +1,29 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import BrandDirectorySection from '@/components/BrandDirectorySection.astro';
+import { SITE } from '@/data/site';
+import { getPublishedBrands, getDraftBrandsCount } from '@/utils/brands';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const brands = await getPublishedBrands();
+const draftCount = await getDraftBrandsCount();
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌档案库', url: '/brands/' },
+];
+---
+
+<BaseLayout
+  title={`机场品牌数据库：动态品牌档案与核验记录｜${SITE.name}`}
+  description="无限扩展的机场品牌数据库，收录品牌简介、套餐价格、线路特点、客户端兼容与最近核验时间。"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <PageHeader
+    eyebrow="BRAND DATABASE"
+    title="机场品牌数据库"
+    description="所有品牌档案均通过结构化数据文件管理，支持无限扩展。草稿模板不会进入公开索引，确保公开展示的每一条资料均可核验。"
+    breadcrumbs={breadcrumbs}
+  />
+  <BrandDirectorySection brands={brands} draftCount={draftCount} />
+</BaseLayout>

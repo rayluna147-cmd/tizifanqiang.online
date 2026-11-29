@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#111A25"/>
+  <defs>
+    <radialGradient id="ogGlow" cx="78%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#9DC6DA" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#111A25" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9DC6DA" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#AAB3BD" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#B9835D" stop-opacity="0.75"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogGlow)"/>
+  <circle cx="880" cy="315" r="210" stroke="url(#ringMetal)" stroke-width="1.5"/>
+  <circle cx="880" cy="315" r="145" stroke="#9DC6DA" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="6 8"/>
+  <circle cx="880" cy="315" r="82" stroke="#B9835D" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="96" y="130" width="56" height="56" rx="10" fill="#182433" stroke="#9DC6DA" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M108 146H140" stroke="#F5F3EE" stroke-width="3.5" stroke-linecap="square"/>
+  <path d="M124 146V172" stroke="#F5F3EE" stroke-width="3.5" stroke-linecap="square"/>
+  <circle cx="113" cy="158" r="2.8" fill="#9DC6DA"/>
+  <circle cx="135" cy="158" r="2.8" fill="#B9835D"/>
+  <text x="172" y="168" fill="#F5F3EE" font-family="Manrope, Inter, system-ui, sans-serif" font-size="34" font-weight="800" letter-spacing="0.16em">TIZI.</text>
+  <text x="96" y="275" fill="#F5F3EE" font-family="Noto Sans SC, system-ui, sans-serif" font-size="56" font-weight="700">梯子研究所</text>
+  <text x="96" y="340" fill="#9DC6DA" font-family="Noto Sans SC, system-ui, sans-serif" font-size="28" font-weight="500">梯子推荐 · 机场品牌档案 · 线路与客户端百科</text>
+  <text x="96" y="510" fill="#AAB3BD" font-family="IBM Plex Mono, monospace" font-size="20" letter-spacing="0.08em">tizifanqiang.online  |  NETWORK GUIDE</text>
+</svg>

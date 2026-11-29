@@ -1,0 +1,104 @@
+---
+---
+
+<div class="hero-visual" aria-hidden="true">
+  <svg viewBox="0 0 640 520" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero-svg">
+    <defs>
+      <radialGradient id="glacierCore" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#9DC6DA" stop-opacity="0.26"/>
+        <stop offset="55%" stop-color="#9DC6DA" stop-opacity="0.06"/>
+        <stop offset="100%" stop-color="#111A25" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="metalRingOuter" x1="80" y1="60" x2="540" y2="460" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#9DC6DA" stop-opacity="0.9"/>
+        <stop offset="48%" stop-color="#AAB3BD" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#B9835D" stop-opacity="0.78"/>
+      </linearGradient>
+      <linearGradient id="glassLens" x1="160" y1="120" x2="480" y2="400" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+        <stop offset="50%" stop-color="#9DC6DA" stop-opacity="0.05"/>
+        <stop offset="100%" stop-color="#111A25" stop-opacity="0.25"/>
+      </linearGradient>
+      <linearGradient id="copperArc" x1="220" y1="120" x2="460" y2="380" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#B9835D" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#9DC6DA" stop-opacity="0.2"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Spatial ambient glow -->
+    <circle cx="330" cy="260" r="230" fill="url(#glacierCore)"/>
+
+    <!-- Architectural coordinate grid -->
+    <g opacity="0.14" stroke="#9DC6DA" stroke-width="0.75">
+      <line x1="70" y1="260" x2="590" y2="260"/>
+      <line x1="330" y1="30" x2="330" y2="490"/>
+      <circle cx="330" cy="260" r="215" stroke-dasharray="3 7"/>
+    </g>
+
+    <!-- Tilted 3D metallic orbital rings -->
+    <g class="orbit-slow">
+      <ellipse cx="330" cy="260" rx="208" ry="86" transform="rotate(-24 330 260)" stroke="url(#metalRingOuter)" stroke-width="2"/>
+      <ellipse cx="330" cy="260" rx="196" ry="74" transform="rotate(-24 330 260)" stroke="#9DC6DA" stroke-opacity="0.22" stroke-width="1"/>
+    </g>
+
+    <g class="orbit-reverse">
+      <ellipse cx="330" cy="260" rx="172" ry="64" transform="rotate(32 330 260)" stroke="url(#copperArc)" stroke-width="1.6"/>
+    </g>
+
+    <!-- Frosted glass geometric core -->
+    <polygon points="330,136 436,198 436,322 330,384 224,322 224,198" fill="url(#glassLens)" stroke="#9DC6DA" stroke-opacity="0.45" stroke-width="1.25"/>
+    <polygon points="330,174 402,216 402,304 330,346 258,304 258,216" fill="rgba(17,26,37,0.45)" stroke="#AAB3BD" stroke-opacity="0.32" stroke-width="1"/>
+
+    <!-- Abstract TIZI network bridge inside core -->
+    <path d="M278 224H382" stroke="#F5F3EE" stroke-width="3.2" stroke-linecap="square"/>
+    <path d="M330 224V314" stroke="#F5F3EE" stroke-width="3.2" stroke-linecap="square"/>
+    <path d="M292 260H368" stroke="#9DC6DA" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+    <!-- Routing vectors & nodes -->
+    <path d="M138 344C202 316 248 286 292 260" stroke="#9DC6DA" stroke-opacity="0.55" stroke-width="1.25"/>
+    <path d="M368 260C424 236 468 206 518 176" stroke="#B9835D" stroke-opacity="0.7" stroke-width="1.25"/>
+
+    <circle cx="138" cy="344" r="5" fill="#111A25" stroke="#9DC6DA" stroke-width="2"/>
+    <circle cx="518" cy="176" r="5.5" fill="#111A25" stroke="#B9835D" stroke-width="2"/>
+    <circle cx="292" cy="260" r="4" fill="#9DC6DA"/>
+    <circle cx="368" cy="260" r="4" fill="#B9835D"/>
+    <circle cx="330" cy="314" r="3.5" fill="#9DC6DA"/>
+    <circle cx="436" cy="198" r="3" fill="#F5F3EE" fill-opacity="0.8"/>
+    <circle cx="224" cy="322" r="3" fill="#9DC6DA" fill-opacity="0.8"/>
+  </svg>
+</div>
+
+<style>
+  .hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.42));
+  }
+
+  .hero-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .orbit-slow {
+    transform-origin: 330px 260px;
+    animation: floatTilt 14s ease-in-out infinite;
+  }
+
+  .orbit-reverse {
+    transform-origin: 330px 260px;
+    animation: floatTiltReverse 18s ease-in-out infinite;
+  }
+
+  @keyframes floatTilt {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(1.5deg); }
+  }
+
+  @keyframes floatTiltReverse {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(5px) rotate(-1.5deg); }
+  }
+</style>

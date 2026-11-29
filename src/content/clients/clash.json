@@ -1,0 +1,101 @@
+{
+  "name": "Clash",
+  "slug": "clash",
+  "shortTitle": "Clash 原版内核与生态",
+  "category": "代理内核",
+  "entityType": "内核",
+  "maintenanceStatus": "已停止维护",
+  "replacementNote": "原版 Clash 内核（Dreamacro/clash）已于 2023 年底归档停更。当前生态主要由社区维护的 Mihomo（原 Clash Meta）内核及 Clash Verge Rev、Stash 等客户端承接。",
+  "summary": "Clash 原本是一个基于 Go 语言编写的跨平台规则代理内核，以 YAML 配置文件与灵活的规则分流语法奠定了现代代理客户端生态的基础。",
+  "systems": ["Windows", "macOS", "Linux", "路由器（OpenWrt）"],
+  "features": [
+    "首创成熟的 YAML 订阅与规则分流体系，被绝大多数机场面板原生支持",
+    "支持策略组（URL-Test、Fallback、Select）实现自动测速与故障切换",
+    "原项目已停止更新，不再适配 VLESS Reality、Hysteria2 等新协议"
+  ],
+  "officialRepo": null,
+  "downloadChannel": "原项目仓库已停止维护，不建议从第三方搬运站下载旧版内核，请改用 Mihomo 或 Clash Verge Rev。",
+  "supportedFormats": ["Clash YAML"],
+  "supportedProtocols": ["Shadowsocks", "VMess", "Trojan", "Snell（历史版本）"],
+  "quickStart": [
+    "若你正在寻找 Clash 桌面端，请直接选择仍在维护的 Clash Verge Rev",
+    "若机场提供的是新版协议节点，请确认客户端已切换至 Mihomo（Clash Meta）内核",
+    "避免从搜索引擎广告或不明网盘下载所谓“Clash 官方中文版”"
+  ],
+  "sections": [
+    {
+      "heading": "项目背景与历史地位",
+      "body": [
+        "Clash 最初是由开发者 Dreamacro 使用 Go 语言编写的跨平台开源代理内核，并非某一款单一的桌面软件。在 2019 至 2023 年间，它凭借结构清晰的 YAML 配置文件、强大的规则匹配引擎以及 HTTP/RESTful 控制接口，迅速成为代理领域的事实标准。",
+        "由于内核本身只提供命令行与 API 控制能力，社区围绕 Clash 内核衍生出了 Clash for Windows、ClashX、Clash for Android、OpenClash 等覆盖全平台的图形客户端，形成了庞大的“Clash 生态”。直到今天，绝大多数机场后台仍将标准订阅格式命名为“Clash 订阅”。"
+      ],
+      "bullets": [
+        "定位区分：原版 Clash 是底层代理内核，日常点击图标使用的图形界面属于外层客户端",
+        "生态遗产：YAML 订阅结构、Proxy Groups 策略组与 Rule 规则语法被后续内核全面继承",
+        "停更节点：2023 年 11 月原版内核及多款早期客户端陆续删库归档，生态正式转向社区分支"
+      ]
+    },
+    {
+      "heading": "核心架构与规则分流机制",
+      "body": [
+        "原版 Clash 之所以能取代早期简单的全局/PAC 代理模式，核心在于其多层分流架构。它通过 `proxies` 定义节点、通过 `proxy-groups` 将节点编排为手动选择、自动测速（url-test）、故障转移（fallback）或负载均衡策略组，再通过 `rules` 按域名、IP 段、GeoIP 或端口精确路由流量。",
+        "在 DNS 处理上，Clash 引入了 Fake-IP 与 Redir-Host 两种机制，配合内置 DNS 分流有效缓解了本地 DNS 污染与分流延迟问题。不过原版开源分支与 Premium 闭源分支存在功能差异（如 TUN 模式与 Rule-Providers 曾长期属于 Premium 特性），这也是后来社区分支兴起的重要动因。"
+      ],
+      "bullets": [
+        "规则匹配顺序自上而下执行，首条命中即生效，末尾通常以 MATCH 兜底",
+        "支持按业务场景精细分流（如国内直连、流媒体指定地区、AI 服务独立分组）",
+        "原版内核停更前未完整纳入 VLESS、Reality、Hysteria2 等新一代传输协议"
+      ]
+    },
+    {
+      "heading": "安全风险与防假冒提醒",
+      "body": [
+        "原版 Clash 停更删库后，搜索引擎中出现了大量打着“Clash 官网”“Clash 中文官方下载”旗号的仿冒站点。这些站点往往打包陈旧内核，甚至在安装包中植入广告弹窗、推广插件或恶意后门，对普通用户构成显著安全隐患。",
+        "对于新手而言，最容易踩的坑是把“Clash 订阅”和“必须下载原版 Clash”混为一谈。实际上，只要客户端兼容 Clash YAML 规范，就能直接导入你的机场订阅，完全没有必要冒风险去寻找早已归档的旧版二进制文件。"
+      ],
+      "bullets": [
+        "原版 Clash 已经没有官方下载网站，任何宣称“官方最新版 Clash”的中文域名均非官方",
+        "切勿从不明网盘、下载器捆绑站或陌生群聊接收来历不明的安装包",
+        "下载替代软件时务必核对开源仓库地址（如 GitHub Releases）与数字签名/哈希值"
+      ]
+    },
+    {
+      "heading": "从原版 Clash 平滑迁移指南",
+      "body": [
+        "如果你目前仍在电脑或路由器上使用基于原版 Clash 内核的旧环境，迁移成本其实非常低。由于 Mihomo（原 Clash Meta）内核在设计上高度向下兼容标准 Clash YAML，绝大多数旧订阅链接无需修改即可直接在新客户端中导入运行。",
+        "迁移时建议按平台选择当前活跃维护的替代品：桌面端（Windows / macOS / Linux）首选 Clash Verge Rev；Android 端可选择 Clash Meta for Android（CMFA）或 FlClash；iOS 端可选择 Stash、Shadowrocket 或 Sing-box 系客户端；OpenWrt 软路由则可在 OpenClash 中将内核切换为 Mihomo。"
+      ],
+      "bullets": [
+        "第一步：在旧客户端中复制或备份当前有效的机场订阅 URL",
+        "第二步：卸载旧版停更客户端，并清理残留的系统代理或旧版虚拟网卡服务",
+        "第三步：安装 Clash Verge Rev 等内置 Mihomo 内核的客户端并重新导入订阅",
+        "第四步：如机场提供新版 Meta/Mihomo 专属订阅链接，建议同步更换以解锁新协议节点"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "clash-client-encyclopedia",
+    "clash-meta-vs-mihomo",
+    "clash-verge-rev-guide",
+    "multi-platform-client-selection-guide"
+  ],
+  "faq": [
+    {
+      "question": "现在还能继续使用原版 Clash 吗？",
+      "answer": "旧版配置在基础协议下仍可能运行，但因为原版内核已停更，既无法获得安全修复，也不支持 VLESS、Hysteria2、TUIC 等新协议，建议迁移至基于 Mihomo 内核的客户端。"
+    },
+    {
+      "question": "机场后台写着“Clash 订阅”，还能用在哪些软件里？",
+      "answer": "几乎所有兼容 Clash YAML 的活跃客户端都能直接使用，例如桌面端的 Clash Verge Rev、FlClash，iOS 端的 Stash，以及 Android 端的 Clash Meta for Android。"
+    },
+    {
+      "question": "Clash 内核和 Clash 客户端有什么区别？",
+      "answer": "内核（如原版 Clash、Mihomo）负责底层网络协议解析、加密传输和规则分流；客户端（如 Clash Verge Rev）则是提供图形界面、订阅管理和系统代理开关的外壳程序。"
+    },
+    {
+      "question": "网上搜到的“Clash 官网”是真的吗？",
+      "answer": "不是。原版 Clash 的 GitHub 仓库早已归档删除，官方从未运营过面向普通用户的中文下载官网。遇到此类站点请提高警惕，直接前往活跃替代项目的官方 GitHub Releases 下载。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

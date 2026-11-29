@@ -1,0 +1,116 @@
+{
+  "name": "v2rayNG",
+  "slug": "v2rayng",
+  "shortTitle": "Android 平台经典的开源多协议客户端",
+  "category": "多平台客户端",
+  "entityType": "客户端",
+  "maintenanceStatus": "活跃维护",
+  "summary": "v2rayNG 是 Android 平台上普及度最高的开源代理客户端之一，底层集成 Xray-core，体积轻巧、稳定可靠，广泛兼容各类机场通用订阅与自建节点。",
+  "systems": ["Android"],
+  "features": [
+    "开源免费、无广告，安装包体积轻量，适配绝大多数安卓机型",
+    "支持按应用分流（仅代理指定 App 或绕过国内 App）",
+    "支持批量真连接测速、自定义路由规则与本地局域网共享"
+  ],
+  "officialRepo": "https://github.com/2dust/v2rayNG",
+  "downloadChannel": "GitHub 2dust/v2rayNG Releases（主流新手机优先选择 arm64-v8a 版本 APK）或 Google Play 官方商店。",
+  "supportedFormats": ["通用 Base64 订阅", "单节点链接（vmess/vless/ss/trojan）"],
+  "supportedProtocols": ["VMess", "VLESS", "Shadowsocks", "Trojan", "Hysteria2", "WireGuard"],
+  "quickStart": [
+    "下载安装 arm64-v8a APK 后打开 v2rayNG",
+    "点击左上角菜单 -> 订阅分组设置 -> 右上角加号，填入机场通用订阅地址并保存",
+    "返回主界面点击右上角“更新订阅”，选中节点后点击右下角连接按钮并授权 VPN 权限"
+  ],
+  "sections": [
+    {
+      "heading": "软件定位与适用人群",
+      "body": [
+        "v2rayNG 是 Android 生态中装机量最大、口碑最稳健的开源代理客户端之一，与桌面端 v2rayN 同属 2dust 维护体系。它基于 Xray-core 构建，界面简洁克制、后台耗电低，不依赖 Google 服务框架即可在各类国产安卓手机与海外机型上流畅运行。",
+        "无论是刚接触代理的新手，还是拥有自建 VLESS Reality / Hysteria2 节点的进阶用户，v2rayNG 都能提供极低门槛的导入体验。只要机场提供“通用订阅”或“V2Ray 订阅”，粘贴链接更新后点一下连接按钮即可上线。"
+      ],
+      "bullets": [
+        "适合绝大多数 Android 用户：安装包轻量、逻辑直观，低配旧手机也能稳定挂机不杀后台",
+        "适合通用订阅与自建节点用户：支持剪贴板导入、扫码导入与订阅分组管理，协议覆盖全面",
+        "适合精细控制 App 走代理的用户：内置非常实用的“分应用代理”白名单/黑名单机制"
+      ]
+    },
+    {
+      "heading": "正版获取与安全防坑指南",
+      "body": [
+        "v2rayNG 的官方开源发布渠道为 GitHub `2dust/v2rayNG` Releases 页面以及 Google Play 官方商店。切勿通过第三方应用市场、浏览器弹窗广告或陌生网盘下载所谓的“破解版”“加速版”安装包，这些二次打包的 APK 往往暗藏广告 SDK 甚至流量劫持风险。",
+        "在 GitHub Releases 下载 APK 时，通常会看到多个架构版本。近五年发售的主流安卓手机（骁龙、天玑、麒麟等 64 位处理器）均应优先选择文件名包含 `arm64-v8a` 的版本；若不确定设备架构，可选择体积稍大的 `universal` 全架构通用包。"
+      ],
+      "bullets": [
+        "架构选择：主流 64 位安卓手机选 `arm64-v8a`，老旧 32 位设备选 `armeabi-v7a`，不确定选 `universal`",
+        "系统拦截提示：部分国产安卓系统安装 GitHub APK 时会弹出“未知来源”或“安全风险”提醒，核对下载来源为官方 GitHub 后选择继续安装即可",
+        "Google Play 版本：若手机已安装 Google Play，可直接从商店获取并自动接收后续版本更新"
+      ]
+    },
+    {
+      "heading": "订阅导入与分流模式详解",
+      "body": [
+        "在 v2rayNG 中导入订阅前，请先确认从机场后台复制的是“通用订阅”或“V2Ray 订阅”链接。打开 App 后点击左上角三条横线菜单，进入“订阅分组设置”，点击右上角加号填写备注与订阅 URL 并保存；返回主界面后点击右上角菜单选择“更新订阅”，即可拉取全部节点。",
+        "为了避免国内 App 走代理导致加载缓慢或耗费流量，强烈建议在左上角菜单的“设置 -> 路由设置”中配置分流模式。日常使用选择“绕过局域网及大陆地址”，即可自动实现国内直连、海外走代理。如果对国内银行、网购或游戏 App 有更高稳定性要求，还可以叠加“分应用代理”功能。"
+      ],
+      "bullets": [
+        "绕过局域网及大陆地址（推荐）：自动区分国内外流量，兼顾访问速度与流量节省",
+        "全局（Global）：手机所有流量强制走代理节点，适合排查特定海外 App 无法联网的问题",
+        "分应用代理（绕过模式）：勾选微信、支付宝、国内银行与游戏 App 使其完全不经过代理，体验最稳",
+        "分应用代理（仅代理模式）：仅让勾选的海外 App（如 YouTube、X、Telegram）走代理，其余全部直连"
+      ]
+    },
+    {
+      "heading": "进阶配置与排障要点",
+      "body": [
+        "连接节点前，建议先点击右上角菜单执行“测试全部配置真连接”，系统会为每个节点标注真实握手延迟（ms）并支持按测试结果排序，避免盲目连接已失效或高丢包节点。连接成功后，可点击底部的“已连接，点击测试连接”再次验证当前节点是否真正通畅。",
+        "在国产安卓手机（MIUI / HyperOS、ColorOS、OriginOS、HarmonyOS 等）上长期使用时，最常见的问题是锁屏后代理自动断开。这通常不是软件 Bug，而是系统省电策略清理了后台进程。只需在系统应用管理中将 v2rayNG 的电池策略设为“无限制”，并在最近任务界面将其加锁即可解决。"
+      ],
+      "bullets": [
+        "开启嗅探（Sniffing）：默认开启域名嗅探有助于提升基于域名的分流准确度，一般保持默认即可",
+        "后台保活设置：在手机设置中允许 v2rayNG 自启动并关闭电池优化，防止息屏断连",
+        "自定义规则资产更新：在“路由资产文件”中可定期更新 `geoip.dat` 与 `geosite.dat`，保持国内外分流规则准确"
+      ]
+    },
+    {
+      "heading": "与同平台其他客户端对比",
+      "body": [
+        "在 Android 平台上，v2rayNG、FlClash / Clash Meta for Android 以及 sing-box（SFA）是最常被比较的三大阵营。v2rayNG 的核心优势在于极致轻量、稳定省电以及对通用 Base64 订阅与单节点的原生支持，几乎不需要学习 YAML 语法。",
+        "如果你手头的机场主打 Clash YAML 订阅，且你非常看重机场预设好的自动测速策略组（如按流媒体、AI 自动分流），那么选择 FlClash 或 Clash Meta for Android 会更方便；如果你的机场已原生提供 sing-box JSON 订阅，sing-box（SFA）则在弱网与新协议性能上表现突出。"
+      ],
+      "bullets": [
+        "对比 FlClash / Clash Meta for Android：v2rayNG 更轻量省电、通用订阅开箱即用；Clash 系胜在原生 YAML 策略组可视化",
+        "对比 sing-box（SFA）：v2rayNG 无需转换 JSON 模板，对普通机场用户更友好；SFA 胜在现代统一内核与极低内存占用",
+        "搭配建议：如果电脑端用 v2rayN，手机端选 v2rayNG 是配置逻辑最一致、迁移成本最低的组合"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "v2rayng-android-guide",
+    "v2rayn-windows-guide",
+    "multi-platform-client-selection-guide",
+    "subscription-connection-troubleshooting"
+  ],
+  "faq": [
+    {
+      "question": "v2rayNG 导入 Clash 订阅链接能用吗？",
+      "answer": "v2rayNG 默认解析通用 Base64 订阅而非 Clash YAML 格式。请在机场后台复制“通用订阅”或“V2Ray 订阅”链接。"
+    },
+    {
+      "question": "v2rayNG 连接后显示有延迟，但打不开海外 App 怎么办？",
+      "answer": "先确认是否开启了“分应用代理”并误将目标 App 排除在外；其次检查手机系统时间是否自动同步；若仍打不开，尝试切换其他地区节点或关闭设置中的“启用 IPv6 路由”后重连。"
+    },
+    {
+      "question": "为什么手机锁屏一会儿 v2rayNG 就自动断开了？",
+      "answer": "这通常是安卓系统的省电策略限制了后台运行。请在手机“设置 -> 应用管理 -> v2rayNG -> 省电策略”中改为“无限制”，并在多任务界面下拉锁定 v2rayNG。"
+    },
+    {
+      "question": "下载 v2rayNG 的 APK 时应该选哪个版本？",
+      "answer": "绝大多数近几年发售的安卓手机都使用 64 位 ARM 处理器，优先下载 `arm64-v8a` 版本即可；如果安装提示不兼容，再改用 `universal` 通用版本。"
+    },
+    {
+      "question": "如何让国内银行或游戏 App 完全不经过 v2rayNG？",
+      "answer": "打开 v2rayNG 左上角菜单 -> 设置 -> 开启“分应用代理”与“绕过模式”，然后在应用列表中勾选需要直连的国内银行、网购或游戏 App，重新连接代理即可生效。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

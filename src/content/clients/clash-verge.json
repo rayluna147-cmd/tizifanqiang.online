@@ -1,0 +1,100 @@
+{
+  "name": "Clash Verge",
+  "slug": "clash-verge",
+  "shortTitle": "Clash Verge（原版 Tauri 桌面端）",
+  "category": "Clash 生态",
+  "entityType": "客户端",
+  "maintenanceStatus": "已停止维护",
+  "replacementNote": "原版 Clash Verge 已停止更新，当前由社区接力维护的延续分支为 Clash Verge Rev，建议直接升级或安装 Clash Verge Rev。",
+  "summary": "Clash Verge 是基于 Tauri 框架开发的轻量级跨平台桌面图形客户端，主打低内存占用与简洁界面，是 Clash for Windows 停更后最早承接桌面用户的项目之一。",
+  "systems": ["Windows", "macOS", "Linux"],
+  "features": [
+    "采用 Tauri + Rust 架构，相比 Electron 应用内存占用更低",
+    "支持切换 Clash Meta（Mihomo）内核",
+    "原项目仓库已归档，后续功能迭代与安全修复集中在 Clash Verge Rev"
+  ],
+  "officialRepo": null,
+  "downloadChannel": "原版已停更，请通过 Clash Verge Rev 的官方发布渠道获取当前维护版本。",
+  "supportedFormats": ["Clash YAML", "Mihomo YAML"],
+  "supportedProtocols": ["Shadowsocks", "VMess", "VLESS", "Trojan", "Hysteria2（取决于内核）"],
+  "quickStart": [
+    "已有 Clash Verge 用户可直接导出订阅链接，迁移至 Clash Verge Rev",
+    "迁移后在设置中确认默认内核为 Mihomo"
+  ],
+  "sections": [
+    {
+      "heading": "项目背景与技术特色",
+      "body": [
+        "Clash Verge 最初由开发者 zzzgydi 发起，目标是在 Electron 架构主导的桌面客户端之外，打造一款更轻量、更现代的跨平台 Clash 图形界面。它采用 Rust 后端结合系统原生 WebView（Tauri 框架），在 Windows、macOS 与 Linux 上均实现了远低于传统 Electron 客户端的内存占用与更快的冷启动速度。",
+        "2023 年底 Clash for Windows 停更后，大量桌面用户涌向 Clash Verge。然而不久之后原版 Clash Verge 仓库也宣布归档停止维护，随后由社区开发者接手并衍生出延续项目 Clash Verge Rev，使这一技术路线得以持续演进。"
+      ],
+      "bullets": [
+        "Tauri + Rust 架构显著降低常驻内存消耗，适合长时间后台运行",
+        "原生提供多语言（含简体中文）界面与现代化卡片式交互",
+        "早期即支持内置/切换 Clash Meta 内核，奠定了向新协议过渡的基础"
+      ]
+    },
+    {
+      "heading": "核心能力与历史局限",
+      "body": [
+        "原版 Clash Verge 已经具备了现代桌面代理客户端的核心要素，包括订阅导入与定时更新、配置预处理（Merge 与 Script 覆写）、系统代理切换以及基础 TUN 虚拟网卡模式。对于习惯了 Clash for Windows Parsers 功能的进阶用户，Clash Verge 的覆写机制提供了更直观的替代方案。",
+        "但由于原版仓库已停止更新，其内置的旧版内核、Tauri 依赖以及操作系统权限适配（尤其是 Windows 11 新版更新与 macOS 权限机制）均不再维护。继续停留在原版很容易遇到订阅解析失败、TUN 服务无法启动或新协议节点不可用的问题。"
+      ],
+      "bullets": [
+        "支持通过 YAML Merge 与 JavaScript Script 对机场订阅进行本地二次加工",
+        "停止维护后无法自动获得新版 Mihomo 内核与协议支持",
+        "在新版 Windows / macOS 系统中可能出现 WebView 渲染或服务模式兼容异常"
+      ]
+    },
+    {
+      "heading": "从原版 Clash Verge 迁移到 Clash Verge Rev",
+      "body": [
+        "对于设备上仍装着原版 Clash Verge 的用户，向 Clash Verge Rev 迁移是最稳妥的选择。两者界面布局、配置逻辑与操作习惯高度一致，几乎没有学习成本，但为了避免旧版服务模式或配置文件结构差异导致冲突，建议执行“备份订阅—卸载旧版—全新安装”的标准流程。",
+        "如果你在原版中编写过自定义的 Merge 或 Script 覆写规则，也可以先将相关脚本内容复制到文本文件中备份，待安装好 Clash Verge Rev 后再重新导入并核对字段兼容性。"
+      ],
+      "bullets": [
+        "在原版「订阅」页逐一复制你的机场订阅链接，并备份自定义覆写脚本",
+        "关闭系统代理与 TUN 模式，若开启过服务模式建议先卸载旧版服务，再卸载原版程序",
+        "从 Clash Verge Rev 的官方 GitHub Releases 下载最新安装包完成安装",
+        "重新导入订阅后，在设置中确认内核已切换为最新版 Mihomo 即可恢复使用"
+      ]
+    },
+    {
+      "heading": "安全下载提醒与同类对比",
+      "body": [
+        "与 Clash for Windows 类似，原版 Clash Verge 停更后，部分第三方软件站仍挂着旧版本安装包，甚至借“Clash Verge 官网”名义分发篡改包。无论你是新用户还是老用户，都不应再搜索和下载原版 Clash Verge。",
+        "在当前活跃的桌面端方案中，如果你希望保留原版 Clash Verge 的轻量化体验与熟悉界面，Clash Verge Rev 是最直接的继承者；如果你需要同时管理 Xray 与 sing-box 等多内核，则可以考虑 v2rayN。"
+      ],
+      "bullets": [
+        "原版 Clash Verge 与 Clash Verge Rev 的核心差异在于维护状态与持续的内核/系统适配",
+        "不要将原版安装包与 Rev 版混装覆盖，以免造成配置目录或服务权限异常",
+        "认准开源社区维护的官方发布渠道，避免通过搜索引擎广告链接下载"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "clash-verge-rev-guide",
+    "clash-client-encyclopedia",
+    "multi-platform-client-selection-guide",
+    "subscription-connection-troubleshooting"
+  ],
+  "faq": [
+    {
+      "question": "Clash Verge 和 Clash Verge Rev 是同一个软件吗？",
+      "answer": "Clash Verge Rev 是原版 Clash Verge 停更后的社区延续版本，保留了原有架构并持续修复系统兼容性与内核适配问题。"
+    },
+    {
+      "question": "原版 Clash Verge 现在还能直接在线升级到 Rev 吗？",
+      "answer": "不建议直接依赖旧版内置更新器覆盖升级。更稳妥的做法是先备份订阅链接，卸载原版软件与旧服务，再从 Clash Verge Rev 官方 Releases 下载全新安装。"
+    },
+    {
+      "question": "为什么我在原版 Clash Verge 里导入新机场订阅会报错？",
+      "answer": "新机场普遍启用了 VLESS Reality、Hysteria2 或新版 Mihomo 配置字段，原版自带的旧内核无法识别这些语法，升级到 Clash Verge Rev 即可解决。"
+    },
+    {
+      "question": "原版 Clash Verge 里的自定义覆写脚本还能用吗？",
+      "answer": "绝大多数标准 JavaScript 覆写脚本和 YAML Merge 配置在 Clash Verge Rev 中依然可用，但建议在导入后先测试一次配置校验，确保没有过时的内核字段。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

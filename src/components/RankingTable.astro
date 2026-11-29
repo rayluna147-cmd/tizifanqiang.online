@@ -1,0 +1,194 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { RANKING_META } from '@/data/rankings';
+import { SITE } from '@/data/site';
+
+interface Props {
+  brands: CollectionEntry<'brands'>[];
+  title?: string;
+  compact?: boolean;
+}
+
+const { brands, title = '梯子推荐排行榜', compact = false } = Astro.props;
+---
+
+<section class="section-white">
+  <div class="container">
+    <div class="section-header reveal">
+      <div>
+        <div class="section-eyebrow">EDITORIAL RANKING · UPDATED {RANKING_META.lastUpdated}</div>
+        <h2 class="section-title">{title}</h2>
+        <p class="section-subtitle">{RANKING_META.methodologySummary}</p>
+      </div>
+      {compact && <a href="/rankings/" class="btn btn-ghost-light">完整排行榜与评选依据 →</a>}
+    </div>
+
+    <div class="ranking-table-wrap reveal">
+      {brands.length > 0 ? (
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>参考价格与流量</th>
+              <th>优惠码</th>
+              <th>适用平台</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brands.map((brand) => (
+              <tr>
+                <td class="mono rank-cell">#{brand.data.rankOrder}</td>
+                <td>
+                  <a href={`/brands/${brand.data.slug}/`} class="table-brand-name">{brand.data.name}</a>
+                  <div class="table-brand-sub">{brand.data.englishName}</div>
+                </td>
+                <td class="mono">{brand.data.startingPriceDisplay}</td>
+                <td class="mono" style="color:var(--tizi-copper); font-weight:700;">{brand.data.couponCode || '—'}</td>
+                <td>{brand.data.supportedSystems.join(' / ') || '待核验'}</td>
+                <td style="display:flex; gap:8px; flex-wrap:wrap;">
+                  <a href={`/brands/${brand.data.slug}/`} class="btn btn-ghost-light btn-xs">详情</a>
+                  {brand.data.affiliateUrl && (
+                    <a
+                      href={brand.data.affiliateUrl}
+                      target="_blank"
+                      rel="nofollow sponsored noopener noreferrer"
+                      class="btn btn-ink btn-xs"
+                    >
+                      前往入口
+                    </a>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : (
+        <div class="ranking-placeholder">
+          <div class="criteria-grid">
+            {RANKING_META.criteria.map((c, idx) => (
+              <div class="criteria-item">
+                <span class="mono criteria-num">0{idx + 1}</span>
+                <h3>{c.title}</h3>
+                <p>{c.desc}</p>
+              </div>
+            ))}
+          </div>
+          <p class="ranking-note">
+            当前暂无已核验发布的公开品牌条目。待品牌档案完成资料核验后，此排行榜将按可配置的编辑推荐顺序自动展示。
+          </p>
+        </div>
+      )}
+    </div>
+
+    <div class="disclosure-note" style="margin-top: 20px;">
+      {SITE.disclosureText} 查看完整 <a href="/methodology/" style="text-decoration:underline;">评选方法论</a> 与 <a href="/disclosure/" style="text-decoration:underline;">推广说明</a>。
+    </div>
+  </div>
+</section>
+
+<style>
+  .ranking-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-md);
+    background: var(--tizi-paper-elevated);
+  }
+
+  .ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+
+  .ranking-table thead {
+    background-color: var(--tizi-ink);
+    color: var(--tizi-paper);
+  }
+
+  .ranking-table th,
+  .ranking-table td {
+    padding: 15px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--tizi-border);
+  }
+
+  .rank-cell {
+    font-weight: 700;
+    color: var(--tizi-copper);
+  }
+
+  .table-brand-name {
+    font-weight: 700;
+    color: var(--tizi-ink);
+  }
+
+  .table-brand-name:hover {
+    color: var(--tizi-glacier-deep);
+  }
+
+  .table-brand-sub {
+    font-size: 12px;
+    color: var(--tizi-muted);
+    font-family: var(--font-mono);
+  }
+
+  .btn-xs {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+
+  .ranking-placeholder {
+    padding: 28px;
+  }
+
+  .criteria-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .criteria-item {
+    background: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+  }
+
+  .criteria-num {
+    font-size: 12px;
+    color: var(--tizi-copper);
+    font-weight: 700;
+  }
+
+  .criteria-item h3 {
+    margin: 8px 0 8px;
+    font-size: 16px;
+  }
+
+  .criteria-item p {
+    margin: 0;
+    font-size: 13.5px;
+    color: var(--tizi-slate);
+    line-height: 1.65;
+  }
+
+  .ranking-note {
+    margin: 20px 0 0;
+    font-size: 14px;
+    color: var(--tizi-muted);
+  }
+
+  @media (max-width: 960px) {
+    .criteria-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .criteria-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

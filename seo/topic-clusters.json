@@ -1,0 +1,26 @@
+{
+  "site": "https://tizifanqiang.online",
+  "primaryKeyword": "梯子推荐",
+  "clusters": [
+    {
+      "name": "核心推荐",
+      "pillar": "/",
+      "pages": ["/airport/", "/rankings/", "/value/", "/stable/", "/comparisons/"]
+    },
+    {
+      "name": "品牌档案",
+      "pillar": "/brands/",
+      "pages": ["/pricing/", "/reviews/"]
+    },
+    {
+      "name": "线路与IP",
+      "pillar": "/network/",
+      "pages": ["/network/relay/", "/network/bgp/", "/network/direct/", "/ip/", "/ip/native/", "/ip/home-broadband/", "/ip/residential/"]
+    },
+    {
+      "name": "协议与客户端",
+      "pillar": "/clients/",
+      "pages": ["/protocols/", "/clients/clash/", "/clients/clash-verge-rev/", "/clients/shadowrocket/", "/clients/v2rayn/", "/clients/v2rayng/", "/clients/sing-box/"]
+    }
+  ]
+}

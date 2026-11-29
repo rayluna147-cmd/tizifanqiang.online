@@ -1,0 +1,116 @@
+{
+  "name": "Shadowrocket",
+  "slug": "shadowrocket",
+  "shortTitle": "小火箭｜iOS 平台普及度最高的代理客户端",
+  "category": "iOS 客户端",
+  "entityType": "客户端",
+  "maintenanceStatus": "活跃维护",
+  "summary": "Shadowrocket（俗称“小火箭”）是 iOS 与 iPadOS 平台上最常见的付费规则代理客户端，上手门槛低、协议支持全面，几乎所有机场均提供一键导入支持。",
+  "systems": ["iOS", "iPadOS", "macOS（Apple Silicon 兼容运行）"],
+  "features": [
+    "支持 Shadowsocks、VMess、VLESS、Trojan、Hysteria2、TUIC、WireGuard 等几乎全部主流协议",
+    "支持二维码扫描、剪贴板自动识别与机场一键导入订阅",
+    "内置连通性测试（PING / HTTP 延迟）、按场景切换全局路由与规则分流"
+  ],
+  "officialRepo": null,
+  "downloadChannel": "需使用非中国大陆地区的 Apple ID 在苹果官方 App Store 购买下载（一次买断，请认准开发者 Shadow Launch Technology Limited）。",
+  "supportedFormats": ["通用 Base64 订阅", "Shadowrocket 专用订阅", "SIP008", "单节点链接"],
+  "supportedProtocols": ["Shadowsocks", "SSR", "VMess", "VLESS", "Trojan", "Hysteria2", "TUIC", "WireGuard"],
+  "quickStart": [
+    "在 App Store 切换至非国区 Apple ID 后搜索 Shadowrocket 完成正版购买下载",
+    "在机场官网复制“小火箭订阅链接”或直接点击“一键导入 Shadowrocket”",
+    "在“全局路由”中选择“配置”模式实现国内外自动分流，点击顶部开关并在弹窗中允许添加 VPN 配置"
+  ],
+  "sections": [
+    {
+      "heading": "软件定位与适用人群",
+      "body": [
+        "Shadowrocket（国内用户俗称“小火箭”）是 iOS 与 iPadOS 生态中装机量最大、教程最丰富的代理客户端之一。它以一次买断的轻量化定位和极低的上手门槛著称，不需要用户手动编写复杂的 YAML 或脚本，就能完成订阅导入、节点测速与国内外自动分流。",
+        "得益于持续的版本更新，Shadowrocket 对新协议的跟进速度非常快，从传统的 Shadowsocks、VMess、Trojan 到近年流行的 VLESS Reality、Hysteria2、TUIC 都能原生支持。对于绝大多数 iPhone / iPad 日常使用者、新手用户以及同时持有多个机场订阅的人群来说，它几乎是不会出错的默认选择。"
+      ],
+      "bullets": [
+        "适合 iOS 新手：机场后台普遍提供“一键导入 Shadowrocket”按钮，配置步骤最少",
+        "适合多协议用户：无论是主流中转机场还是自建 Reality / Hysteria2 节点，都能直接识别",
+        "适合 Apple Silicon Mac 临时使用：支持在 M 系列芯片的 macOS 上以 iPad 应用形态兼容运行"
+      ]
+    },
+    {
+      "heading": "正版获取与安全防坑指南",
+      "body": [
+        "由于政策原因，Shadowrocket 未在中国大陆地区 App Store 上架，用户必须使用美区、港区、日区等非中国大陆地区的 Apple ID 登录 App Store 搜索购买。软件采用一次买断制（美区售价通常为 2.99 美元），后续版本更新无需重复付费。",
+        "需要特别警惕的是，App Store 中长期存在名称高度相似或图标仿冒的“山寨小火箭”，这些应用往往采用高额周订阅扣费或夹带广告。下载前务必核对开发者名称，同时切勿在系统“设置”的 iCloud 中登录来源不明的共享 Apple ID，以免设备被远程锁机。"
+      ],
+      "bullets": [
+        "认准正版开发者：Shadow Launch Technology Limited，付费方式为一次性买断而非订阅制",
+        "账号安全底线：共享或外区 Apple ID 仅在 App Store 内登录下载，绝对不要在系统设置 iCloud 中登录",
+        "拒绝第三方企业签名包：非 App Store 渠道的破解版或签名版存在窃取流量与隐私的风险"
+      ]
+    },
+    {
+      "heading": "订阅导入与分流模式详解",
+      "body": [
+        "导入节点最稳妥的方式是在机场官网复制“小火箭订阅”或“通用订阅”链接，打开 Shadowrocket 点击右上角加号，类型选择“Subscribe”，粘贴 URL 并填写备注后保存。如果使用 Safari 打开机场后台，也可以直接点击“一键导入”唤起客户端。",
+        "决定日常体验的关键在于首页的“全局路由”设置。默认情况下很多用户会误选“代理”模式，导致访问微信、淘宝或国内银行 App 也绕道海外服务器，既拖慢速度又浪费套餐流量。日常使用应始终保持在“配置”模式，让内置或远程规则自动判断国内直连、海外走代理。"
+      ],
+      "bullets": [
+        "配置（推荐）：按规则文件自动分流，国内网站直连、海外服务走代理，兼顾速度与省流量",
+        "代理：所有流量强制走选定节点，仅在规则漏判或测试特定海外网站 IP 归属时临时开启",
+        "直连：不经过代理节点，相当于临时暂停分流但保留本地网络监听",
+        "场景：可根据当前连接的 Wi-Fi 或蜂窝网络自动切换不同策略或节点"
+      ]
+    },
+    {
+      "heading": "进阶配置与排障要点",
+      "body": [
+        "在使用一段时间后，建议进入“设置 -> 订阅”开启“打开时更新”或“后台自动更新”，确保机场更换落地 IP 或新增节点时能够自动同步。同时可以在“设置 -> 延迟测试方法”中将默认的 TCP 改为 CONNECT，这样测出来的延迟更接近真实网页握手耗时。",
+        "遇到“开关已打开但无法访问外网”时，优先排查三件事：第一，点击首页“连通性测试”，如果所有节点均显示超时，说明订阅可能已过期、机场域名被阻断或本地网络限制；第二，检查“全局路由”是否被误设为直连；第三，核对 iPhone 系统时间是否开启自动设置，时间偏差过大会直接导致 TLS / VMess 握手失败。"
+      ],
+      "bullets": [
+        "开启按需连接（On Demand）：在设置中配置自动重连，避免锁屏或切换 Wi-Fi / 5G 后代理断开",
+        "规则文件更新：若发现部分常用国内 App 走代理，可在“配置”页面下载并应用社区维护的精简分流规则",
+        "UDP 转发开启：如果使用 Hysteria2、TUIC 或需要海外语音通话与游戏加速，请确认节点与全局设置已开启 UDP 转发"
+      ]
+    },
+    {
+      "heading": "与同平台其他客户端对比",
+      "body": [
+        "在 iOS 平台上，Shadowrocket 常被拿来与 Quantumult X（圈 X）和 Stash 做对比。三者均为优秀的付费正版工具，但侧重点截然不同：Shadowrocket 主打全能与低门槛，价格最低且几乎所有机场原生适配，适合把代理当作“开箱即用基础设施”的用户。",
+        "如果你希望在 iPhone 和 Windows / macOS 桌面端共用同一套 Clash YAML 策略组，Stash 的体验会更统一；如果你热衷于精细化自定义分流图标、HTTP 重写（Rewrite）以及 JavaScript 自动化脚本，Quantumult X 则提供更强的可玩性。"
+      ],
+      "bullets": [
+        "对比 Quantumult X：Shadowrocket 更便宜、协议跟进更快、上手更简单；圈 X 胜在重写脚本与策略可视化",
+        "对比 Stash：Shadowrocket 偏向通用订阅与轻量化列表；Stash 原生兼容 Clash / Mihomo YAML 并支持 iCloud 同步",
+        "对比 sing-box（SFI）：Shadowrocket 无需手动转换 JSON 模板，对普通机场用户更友好"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "shadowrocket-complete-guide",
+    "quantumult-x-vs-stash",
+    "multi-platform-client-selection-guide",
+    "subscription-connection-troubleshooting"
+  ],
+  "faq": [
+    {
+      "question": "小火箭导入后连不上外网怎么排查？",
+      "answer": "先确认是否选择了“配置”或“代理”路由模式，再点击“连通性测试”确认节点有延迟返回；若全部超时，请更新订阅、检查套餐是否到期，并确认手机系统时间已设为自动同步。"
+    },
+    {
+      "question": "小火箭购买一次后，换新 iPhone 需要重新花钱吗？",
+      "answer": "不需要。App Store 购买记录绑定在你的 Apple ID 上，只要在新设备上用同一个外区 Apple ID 登录 App Store，进入“已购项目”即可免费重新下载。"
+    },
+    {
+      "question": "为什么开启小火箭后访问国内 App 变慢了？",
+      "answer": "通常是因为“全局路由”被选成了“代理”模式，或者当前使用的规则文件缺少国内域名直连规则。将全局路由切回“配置”模式，并应用一份最新的分流规则配置即可恢复。"
+    },
+    {
+      "question": "小火箭支持 Clash 订阅链接吗？",
+      "answer": "Shadowrocket 原生主打通用 Base64 订阅与小火箭专用订阅，不建议直接粘贴标准 Clash YAML 链接。请在机场后台复制“小火箭订阅”或“通用订阅”地址。"
+    },
+    {
+      "question": "开启连通性测试有延迟，但浏览器还是打不开网页怎么办？",
+      "answer": "建议先将测速方式从 TCP 改为 CONNECT 重新测试，排除“端口通但无法握手”的假延迟；若仍无法打开，可尝试在设置中关闭 IPv6 或更换为公共 DoH DNS（如 1.1.1.1 / 223.5.5.5）后重连。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

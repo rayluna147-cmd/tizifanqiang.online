@@ -1,0 +1,46 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description: string;
+  breadcrumbs: { name: string; url: string }[];
+}
+
+const { eyebrow, title, description, breadcrumbs } = Astro.props;
+---
+
+<section class="section-dark page-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="面包屑导航">
+      {breadcrumbs.map((b, idx) => (
+        <>
+          {idx > 0 && <span>/</span>}
+          {idx < breadcrumbs.length - 1 ? <a href={b.url}>{b.name}</a> : <span>{b.name}</span>}
+        </>
+      ))}
+    </nav>
+    <div class="section-eyebrow">{eyebrow}</div>
+    <h1 class="page-h1">{title}</h1>
+    <p class="page-desc">{description}</p>
+  </div>
+</section>
+
+<style>
+  .page-hero {
+    padding: 56px 0 64px;
+  }
+  .page-h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(30px, 3.8vw, 44px);
+    font-weight: 800;
+    line-height: 1.22;
+  }
+  .page-desc {
+    margin: 16px 0 0;
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: var(--tizi-silver);
+    max-width: 720px;
+  }
+</style>

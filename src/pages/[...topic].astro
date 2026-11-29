@@ -1,0 +1,103 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import FaqAccordion from '@/components/FaqAccordion.astro';
+import { STATIC_PAGES, type StaticPageEntry } from '@/data/staticPages';
+import { SITE } from '@/data/site';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/utils/seo';
+
+export function getStaticPaths() {
+  return STATIC_PAGES.map((page) => ({
+    params: { topic: page.slug },
+    props: { page },
+  }));
+}
+
+interface Props {
+  page: StaticPageEntry;
+}
+
+const { page } = Astro.props;
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  ...(page.parentLabel && page.parentHref ? [{ name: page.parentLabel, url: page.parentHref }] : []),
+  { name: page.title, url: `/${page.slug}/` },
+];
+
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  ...(page.faq?.length ? [buildFaqJsonLd(page.faq)!] : []),
+];
+---
+
+<BaseLayout
+  title={`${page.title}｜${SITE.name}`}
+  description={page.description}
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow={page.eyebrow}
+    title={page.title}
+    description={page.description}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section-light">
+    <div class="container-narrow">
+      <div class="prose">
+        {page.sections.map((sec) => (
+          <>
+            <h2>{sec.heading}</h2>
+            {sec.body.map((p) => <p>{p}</p>)}
+            {sec.bullets && (
+              <ul>
+                {sec.bullets.map((b) => <li>{b}</li>)}
+              </ul>
+            )}
+          </>
+        ))}
+      </div>
+
+      {page.relatedLinks.length > 0 && (
+        <div class="topic-links">
+          <h3>延伸阅读与相关专题</h3>
+          <div class="topic-links-grid">
+            {page.relatedLinks.map((link) => (
+              <a href={link.href} class="topic-link-card">{link.label} →</a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {page.faq && <FaqAccordion items={page.faq} />}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .topic-links {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid var(--tizi-border);
+  }
+  .topic-links h3 {
+    margin: 0 0 14px;
+    font-size: 18px;
+  }
+  .topic-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .topic-link-card {
+    background: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-sm);
+    padding: 15px 18px;
+    font-size: 14.5px;
+    font-weight: 600;
+  }
+  .topic-link-card:hover {
+    border-color: var(--tizi-glacier-strong);
+  }
+</style>

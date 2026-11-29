@@ -1,0 +1,165 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FaqAccordion from '@/components/FaqAccordion.astro';
+import { SITE } from '@/data/site';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd } from '@/utils/seo';
+
+export async function getStaticPaths() {
+  const brands = await getCollection('brands', ({ data }) => data.status === 'published');
+  return brands.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { brand: entry.data },
+  }));
+}
+
+const { brand } = Astro.props;
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '品牌档案', url: '/brands/' },
+  { name: brand.name, url: `/brands/${brand.slug}/` },
+];
+const jsonLd = [
+  buildBreadcrumbJsonLd(breadcrumbs),
+  ...(brand.faq.length ? [buildFaqJsonLd(brand.faq)!] : []),
+];
+---
+
+<BaseLayout
+  title={`${brand.name}（${brand.englishName}）评测、套餐价格与客户端兼容｜${SITE.name}`}
+  description={brand.summary}
+  jsonLd={jsonLd}
+>
+  <section class="section-dark" style="padding: 56px 0 64px;">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="面包屑导航">
+        <a href="/">首页</a><span>/</span><a href="/brands/">品牌档案</a><span>/</span><span>{brand.name}</span>
+      </nav>
+      <div class="brand-hero">
+        <div>
+          <span class="tag tag-dark">核验日期：{brand.lastVerifiedAt}</span>
+          <h1 style="margin: 14px 0 10px; font-size: clamp(30px, 3.6vw, 44px);">{brand.name}</h1>
+          <p style="margin: 0; max-width: 680px; color: var(--tizi-silver); font-size: 16.5px;">{brand.summary}</p>
+        </div>
+        <div class="brand-hero-cta">
+          <div class="mono" style="font-size: 13px; color: var(--tizi-glacier); margin-bottom: 6px;">
+            参考起步价：{brand.startingPriceDisplay}
+          </div>
+          {brand.couponCode && (
+            <div class="mono" style="font-size: 13px; color: var(--tizi-copper); margin-bottom: 12px;">
+              专属优惠码：<strong>{brand.couponCode}</strong>
+            </div>
+          )}
+          {brand.affiliateUrl && (
+            <a
+              href={brand.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="btn btn-primary"
+            >
+              前往品牌入口
+            </a>
+          )}
+        </div>
+      </div>
+      {brand.affiliateUrl && (
+        <div class="disclosure-note" style="margin-top: 24px;">{SITE.disclosureText}</div>
+      )}
+    </div>
+  </section>
+
+  <section class="section-light" id="pricing">
+    <div class="container">
+      <div class="brand-sections">
+        <section class="card-block">
+          <h2>01 品牌档案与套餐价格</h2>
+          {brand.plans.length > 0 ? (
+            <div style="overflow-x:auto;">
+              <table class="simple-table">
+                <thead>
+                  <tr>
+                    <th>套餐名称</th>
+                    <th>计费周期</th>
+                    <th>参考价格</th>
+                    <th>流量</th>
+                    <th>设备限制</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {brand.plans.map((p) => (
+                    <tr>
+                      <td>{p.name}</td>
+                      <td>{p.billingCycle}</td>
+                      <td class="mono">{p.priceDisplay}</td>
+                      <td>{p.trafficDisplay}</td>
+                      <td>{p.deviceLimit}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p>套餐价格暂未核验。</p>
+          )}
+        </section>
+
+        <section class="card-block">
+          <h2>02 线路、IP、协议与客户端兼容</h2>
+          <p><strong>线路特点：</strong>{brand.lineFeatures.join(' / ') || '暂未核验'}</p>
+          <p><strong>IP 类型：</strong>{brand.ipTypes.join(' / ') || '暂未核验'}</p>
+          <p><strong>支持协议：</strong>{brand.protocols.join(' / ') || '暂未核验'}</p>
+          <p><strong>兼容客户端：</strong>{brand.compatibleClients.join('、') || '暂未核验'}</p>
+        </section>
+
+        <section class="card-block">
+          <h2>03 优势、不足与适用人群</h2>
+          <p><strong>主要优势：</strong>{brand.pros.join('；') || '待核验'}</p>
+          <p><strong>注意事项：</strong>{brand.cons.join('；') || '待核验'}</p>
+          <p><strong>适用人群：</strong>{brand.suitableFor.join('、') || '待核验'}</p>
+        </section>
+
+        <FaqAccordion items={brand.faq} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brand-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .brand-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .card-block {
+    background: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-md);
+    padding: 28px;
+  }
+  .card-block h2 {
+    margin: 0 0 16px;
+    font-size: 20px;
+  }
+  .simple-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+  }
+  .simple-table th,
+  .simple-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--tizi-border);
+    text-align: left;
+  }
+  .simple-table thead {
+    background: var(--tizi-ink);
+    color: var(--tizi-paper);
+  }
+</style>

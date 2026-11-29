@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { SITE } from '@/data/site';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const clients = await getCollection('clients');
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '客户端百科', url: '/clients/' },
+];
+---
+
+<BaseLayout
+  title={`客户端百科：Clash、Mihomo、Shadowrocket、v2rayN 与 sing-box｜${SITE.name}`}
+  description="完整收录 12 款主流代理客户端与内核，准确区分客户端与内核概念，明确标注停更软件与替代方案。"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <PageHeader
+    eyebrow="CLIENT ENCYCLOPEDIA"
+    title="客户端百科"
+    description="准确区分图形客户端、底层代理内核与通信协议，并对已停止维护的历史项目（如原版 Clash、Clash for Windows）给出清晰的替代建议。"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section-light">
+    <div class="container">
+      <div class="clients-grid">
+        {clients.map(({ data: c }) => (
+          <a href={`/clients/${c.slug}/`} class="client-card">
+            <div class="client-card-top">
+              <span class="tag">{c.entityType}</span>
+              <span class:list={['tag', c.maintenanceStatus === '已停止维护' ? 'tag-copper' : '']}>{c.maintenanceStatus}</span>
+            </div>
+            <h2>{c.name}</h2>
+            <p class="client-short">{c.shortTitle}</p>
+            <p class="client-summary">{c.summary}</p>
+            <div class="client-systems mono">{c.systems.join(' · ')}</div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .client-card {
+    background: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .client-card:hover {
+    border-color: var(--tizi-glacier-strong);
+    transform: translateY(-2px);
+  }
+  .client-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .client-card h2 {
+    margin: 0;
+    font-size: 20px;
+  }
+  .client-short {
+    margin: 4px 0 10px;
+    font-size: 13px;
+    color: var(--tizi-glacier-deep);
+    font-weight: 600;
+  }
+  .client-summary {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--tizi-slate);
+    flex: 1;
+  }
+  .client-systems {
+    font-size: 11.5px;
+    color: var(--tizi-muted);
+    padding-top: 12px;
+    border-top: 1px solid var(--tizi-border);
+  }
+  @media (max-width: 960px) {
+    .clients-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .clients-grid { grid-template-columns: 1fr; }
+  }
+</style>

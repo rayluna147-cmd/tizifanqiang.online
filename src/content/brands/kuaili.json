@@ -1,0 +1,55 @@
+{
+  "name": "快狸",
+  "englishName": "KuaiLi",
+  "slug": "kuaili",
+  "summary": "15 元低门槛档位里的优先选择：折前 15 元/月含 50GB 流量，支持优惠码 kl888。适合平时主要查资料、用文字类 AI、刷社媒，或者想花最小成本先试水体验的新手与轻量用户。",
+  "officialUrl": null,
+  "affiliateUrl": "https://aolaiyun01.kuailiaff.com/#/?code=AFR8PsiY",
+  "couponCode": "kl888",
+  "rankOrder": 3,
+  "featured": true,
+  "status": "published",
+  "startingPriceDisplay": "¥15/月起（折前 · 50GB）",
+  "plans": [
+    {
+      "id": "kl-monthly-50",
+      "name": "轻量月付套餐",
+      "billingCycle": "月付",
+      "priceCny": 15,
+      "priceDisplay": "¥15/月（折前，优惠码 kl888）",
+      "trafficGb": 50,
+      "trafficDisplay": "50 GB/月",
+      "deviceLimit": "以官网最新说明为准",
+      "speedLimit": "以官网最新说明为准",
+      "notes": "低门槛 15 元档，适合轻度使用或作为备用线路"
+    }
+  ],
+  "supportedSystems": ["Windows", "macOS", "Android", "iOS"],
+  "compatibleClients": ["Clash Verge Rev", "Shadowrocket", "v2rayN", "v2rayNG"],
+  "lineFeatures": ["低门槛月付", "轻度日常定位"],
+  "ipTypes": ["以官网节点标注为准"],
+  "protocols": ["主流订阅协议（兼容 Mihomo / 小火箭）"],
+  "pros": [
+    "折前 15 元起步，配合优惠码 kl888 实际入手门槛很低",
+    "50GB 流量对纯文字检索、查文档和日常社交刚好够用，不浪费预算"
+  ],
+  "cons": [
+    "50GB 不适合高频看 4K 视频或大文件下载，重度用户建议看前两家百 G 档"
+  ],
+  "suitableFor": ["新手低成本试水", "轻度浏览与文字检索", "应急备用线路"],
+  "testRecords": [],
+  "sources": [
+    {
+      "title": "梯子研究所品牌档案收录",
+      "type": "provider"
+    }
+  ],
+  "lastVerifiedAt": "2026-11-29",
+  "faq": [
+    {
+      "question": "50GB 一个月够用吗？",
+      "answer": "如果你主要是查资料、逛网页、用 AI 对话和收发邮件，开启规则分流后每月通常只用 15–35GB，50GB 绰绰有余；但如果你经常看高清视频，建议直接选光年梯或极连云。"
+    }
+  ],
+  "relatedArticles": ["cheap-tizi-buying-guide", "beginner-airport-selection-guide"]
+}

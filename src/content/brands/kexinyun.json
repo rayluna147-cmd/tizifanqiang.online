@@ -1,0 +1,55 @@
+{
+  "name": "可信云",
+  "englishName": "KeXinYun",
+  "slug": "kexinyun",
+  "summary": "15 元档位里流量略多一点的实用补充选项：折前 15 元/月给到 60GB 流量，支持优惠码 kxy80。比同价位 50GB 多出 10GB 缓冲空间，适合轻中度使用或作为应急备用订阅。",
+  "officialUrl": null,
+  "affiliateUrl": "https://everett7623.kosingaff.com/#/?code=4PQnpXx6",
+  "couponCode": "kxy80",
+  "rankOrder": 6,
+  "featured": true,
+  "status": "published",
+  "startingPriceDisplay": "¥15/月起（折前 · 60GB）",
+  "plans": [
+    {
+      "id": "kxy-monthly-60",
+      "name": "入门月付套餐",
+      "billingCycle": "月付",
+      "priceCny": 15,
+      "priceDisplay": "¥15/月（折前，优惠码 kxy80）",
+      "trafficGb": 60,
+      "trafficDisplay": "60 GB/月",
+      "deviceLimit": "以官网最新说明为准",
+      "speedLimit": "以官网最新说明为准",
+      "notes": "15 元 60GB 档，可用优惠码 kxy80"
+    }
+  ],
+  "supportedSystems": ["Windows", "macOS", "Android", "iOS"],
+  "compatibleClients": ["Clash Verge Rev", "Shadowrocket", "v2rayN", "v2rayNG"],
+  "lineFeatures": ["低门槛月付", "60GB 轻量缓冲档"],
+  "ipTypes": ["以官网节点标注为准"],
+  "protocols": ["主流订阅协议（兼容 Mihomo / 小火箭）"],
+  "pros": [
+    "折前 15 元给到 60GB，在 15 元同价位里多出 10GB 余量",
+    "支持优惠码 kxy80，适合低预算入门或备用"
+  ],
+  "cons": [
+    "60GB 对视频或重度用户仍偏紧，综合推荐顺位排在主力百 G 档与前序品牌之后"
+  ],
+  "suitableFor": ["低预算轻中度用户", "应急备用订阅"],
+  "testRecords": [],
+  "sources": [
+    {
+      "title": "梯子研究所品牌档案收录",
+      "type": "provider"
+    }
+  ],
+  "lastVerifiedAt": "2026-11-29",
+  "faq": [
+    {
+      "question": "可信云适合什么人？",
+      "answer": "预算严格控制在 15 元以内、平时流量在 40–60GB 之间的轻度用户，或者想找一家低价备用机场的用户，可以配合优惠码 kxy80 月付试用。"
+    }
+  ],
+  "relatedArticles": ["cheap-tizi-buying-guide", "2026-tizi-recommendation-guide"]
+}

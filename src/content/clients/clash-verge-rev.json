@@ -1,0 +1,117 @@
+{
+  "name": "Clash Verge Rev",
+  "slug": "clash-verge-rev",
+  "shortTitle": "主流跨平台桌面客户端（Mihomo 内核）",
+  "category": "Clash 生态",
+  "entityType": "客户端",
+  "maintenanceStatus": "活跃维护",
+  "summary": "Clash Verge Rev 是目前 Windows、macOS 与 Linux 平台最受推荐的开源桌面代理客户端之一，默认内置 Mihomo（原 Clash Meta）内核，兼顾性能、协议完整性与中文界面体验。",
+  "systems": ["Windows", "macOS", "Linux"],
+  "features": [
+    "基于 Tauri 框架，启动快、资源占用低，提供原生中文界面",
+    "内置 Mihomo 内核，完整支持 Shadowsocks、VMess、VLESS、Trojan、Hysteria2 等主流协议",
+    "内置系统代理开关、TUN 虚拟网卡模式、订阅定时更新与可视化分流规则编辑",
+    "支持覆写（Script / Merge）配置，方便进阶用户自定义 DNS 与规则集"
+  ],
+  "officialRepo": "https://github.com/clash-verge-rev/clash-verge-rev",
+  "downloadChannel": "GitHub Releases 官方发布页（Windows 优先选择 x64-setup.exe，macOS 按 Apple Silicon 或 Intel 选择对应 dmg）",
+  "supportedFormats": ["Clash YAML", "Mihomo YAML"],
+  "supportedProtocols": ["Shadowsocks", "VMess", "VLESS", "Trojan", "Hysteria2", "TUIC", "WireGuard"],
+  "quickStart": [
+    "从 GitHub Releases 下载与系统架构匹配的安装包并完成安装",
+    "打开「订阅」页面，粘贴机场提供的 Clash 订阅链接并点击导入",
+    "在「代理」页面选择策略组与目标节点，开启「系统代理」即可开始使用",
+    "如需代理命令行、游戏或 UWP 应用，可按需开启 TUN 模式（需安装服务模式）"
+  ],
+  "sections": [
+    {
+      "heading": "项目定位与核心优势",
+      "body": [
+        "Clash Verge Rev 是在原版 Clash Verge 归档停更后，由开源社区持续接力维护的跨平台桌面代理客户端。它继承了 Tauri + Rust 的轻量级架构，同时紧跟 Mihomo（原 Clash Meta）内核的最新迭代，成为目前替代 Clash for Windows 与原版 Clash Verge 的主流选择。",
+        "相比早期需要手动替换内核、额外打汉化补丁的旧工具，Clash Verge Rev 开箱即提供完整的简体中文界面、稳定版/Alpha 版 Mihomo 内核切换、订阅管理与可视化连接日志，兼顾了新手上手门槛与进阶用户的深度定制需求。"
+      ],
+      "bullets": [
+        "全桌面平台覆盖：同时维护 Windows、macOS（Apple Silicon / Intel）与主流 Linux 发行版",
+        "协议支持完整：依托 Mihomo 内核，原生支持 VLESS Reality、Hysteria2、TUIC 等现代协议",
+        "开源透明：代码与发布包托管于 GitHub，版本更新与安全修复响应及时"
+      ]
+    },
+    {
+      "heading": "系统代理与 TUN 模式深度解析",
+      "body": [
+        "日常使用中，Clash Verge Rev 提供「系统代理」与「TUN 模式」两种核心流量接管方式。系统代理通过修改操作系统的 HTTP/SOCKS 代理设置工作，适合 Chrome、Edge、Safari 等浏览器及绝大多数支持系统代理的常规桌面软件，开关便捷且对本地网络侵入小。",
+        "当你需要让终端命令行（如 Git、npm、pip）、Docker、部分桌面客户端或不支持系统代理的应用走代理时，就需要开启 TUN 模式。TUN 会在系统中创建一张虚拟网卡，在网络层统一接管流量并交由 Mihomo 规则引擎分流。在 Windows 下开启 TUN 通常需要先安装并启用内置的「服务模式（Service Mode）」以获取必要权限。"
+      ],
+      "bullets": [
+        "轻度网页浏览与常规办公：仅开启「系统代理」即可，稳定省心",
+        "开发终端、游戏联机或全局接管：安装服务模式后开启「TUN 模式」",
+        "排障提示：切换网络环境或卸载软件前，建议先关闭系统代理与 TUN，避免残留代理设置导致断网"
+      ]
+    },
+    {
+      "heading": "进阶玩法：订阅覆写与规则定制",
+      "body": [
+        "很多机场下发的默认订阅虽然开箱可用，但未必完全贴合个人需求——例如你想把某个公司内网域名设为直连、把特定 AI 服务固定到美国节点，或统一使用自定义 DNS 配置。如果直接手动修改订阅文件，下次更新订阅时改动就会被覆盖。",
+        "Clash Verge Rev 内置了「全局扩展覆写配置（Merge）」与「全局扩展覆写脚本（Script）」功能。你可以在不破坏机场原始订阅的前提下，通过追加 YAML 片段或编写轻量 JavaScript 脚本，在每次加载订阅时自动注入自定义规则、DNS 或策略组，实现一劳永逸的个性化分流。"
+      ],
+      "bullets": [
+        "Merge（YAML 合并）：适合追加少量自定义规则、修改 DNS 或调整基础端口参数",
+        "Script（JS 脚本）：适合批量筛选节点、按地区重组策略组或注入第三方 Rule-Providers",
+        "支持为单个订阅单独绑定覆写，也支持全局生效，互不干扰"
+      ]
+    },
+    {
+      "heading": "安全下载与安装包选择指南",
+      "body": [
+        "由于 Clash Verge Rev 知名度较高，搜索引擎中同样存在仿冒下载站。获取安装包时应始终通过其 GitHub 官方仓库的 Releases 页面下载，避免点击带广告标识的第三方聚合站点。",
+        "下载前请确认设备架构：绝大多数现代 Windows 电脑选择 `x64-setup.exe` 安装版（如需绿色便携可选择便携包）；macOS 搭载 M1/M2/M3/M4 芯片的机型选择 `aarch64.dmg`，旧款 Intel Mac 选择 `x64.dmg`；Linux 用户可按发行版选择 `.deb`、`.rpm` 或 `.AppImage`。"
+      ],
+      "bullets": [
+        "官方开源仓库：https://github.com/clash-verge-rev/clash-verge-rev",
+        "Windows 首次运行如遇 SmartScreen 提示，核对来源为官方 Releases 后再允许运行",
+        "macOS 安装后如提示“文件已损坏”或无法验证开发者，按系统隐私设置或常规解除隔离属性方式处理即可"
+      ]
+    },
+    {
+      "heading": "与同类桌面客户端的对比建议",
+      "body": [
+        "如果你此前是 Clash for Windows 或原版 Clash Verge 用户，Clash Verge Rev 是迁移成本最低、体验最连贯的桌面首选。它在界面美观度、中文体验和 Clash 规则生态契合度上表现非常均衡。",
+        "如果你同时订阅了非 Clash 格式的节点（如纯 V2Ray/Xray 链接、sing-box 配置），或者偏好传统列表式节点管理，那么 v2rayN 会是很好的补充；如果你更看重移动端与桌面端同一套交互逻辑，也可以了解基于 Flutter 开发的 FlClash。"
+      ],
+      "bullets": [
+        "首选 Clash Verge Rev：主打 Clash/Mihomo 订阅、看重界面质感与跨平台一致体验",
+        "考虑 v2rayN：需要多内核切换（Xray / sing-box / Mihomo）或经常手动导入单节点链接",
+        "避免再选已停更的 Clash for Windows 与原版 Clash Verge"
+      ]
+    }
+  ],
+  "relatedArticles": [
+    "clash-verge-rev-guide",
+    "clash-client-encyclopedia",
+    "multi-platform-client-selection-guide",
+    "subscription-connection-troubleshooting"
+  ],
+  "faq": [
+    {
+      "question": "导入订阅时提示失败怎么办？",
+      "answer": "优先检查链接是否为完整的 Clash 订阅地址、本地系统时间是否准确，以及网络是否屏蔽了订阅域名；必要时可尝试开启「使用系统代理更新」或更换机场备用订阅域名。"
+    },
+    {
+      "question": "系统代理和 TUN 模式有什么区别？",
+      "answer": "系统代理主要接管遵循系统代理设置的浏览器与常见桌面软件；TUN 模式会创建虚拟网卡接管绝大多数全局流量，适合终端、开发工具或不支持系统代理的应用。"
+    },
+    {
+      "question": "开启 TUN 模式时提示需要安装服务模式怎么办？",
+      "answer": "在设置中点击安装「服务模式（Service Mode）」并同意管理员授权，安装完成且状态显示正常后，再重新开启 TUN 开关即可。"
+    },
+    {
+      "question": "Clash Verge Rev 如何切换 Mihomo 内核版本？",
+      "answer": "进入客户端「设置」中的内核管理区域，可以在内置的 Mihomo 稳定版与 Alpha 版之间切换，也能通过内置检查功能同步更新内核。"
+    },
+    {
+      "question": "关闭软件后电脑无法上网是怎么回事？",
+      "answer": "通常是异常退出导致系统代理未自动还原。重新打开 Clash Verge Rev 并手动关闭「系统代理」开关，或在系统网络设置中关闭手动代理即可恢复。"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

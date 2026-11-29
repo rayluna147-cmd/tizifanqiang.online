@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import RankingTable from '@/components/RankingTable.astro';
+import { SITE } from '@/data/site';
+import { getPublishedBrands } from '@/utils/brands';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const brands = await getPublishedBrands();
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '梯子推荐排行榜', url: '/rankings/' },
+];
+---
+
+<BaseLayout
+  title={`梯子推荐排行榜：评选标准与动态品牌排序｜${SITE.name}`}
+  description="梯子研究所可配置编辑推荐排行榜，公开评选依据、核验日期与推广披露，拒绝无依据的虚假评分。"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <PageHeader
+    eyebrow="EDITORIAL RANKINGS"
+    title="梯子推荐排行榜"
+    description="采用可配置的人工编辑排序与公开资料核验机制。仅展示已完成真实资料核验的品牌，并明确标注最近核验时间。"
+    breadcrumbs={breadcrumbs}
+  />
+  <RankingTable brands={brands} title="综合推荐榜单" />
+</BaseLayout>

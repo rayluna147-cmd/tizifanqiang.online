@@ -1,0 +1,81 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import { SITE } from '@/data/site';
+import { getPublishedArticles, formatDate } from '@/utils/brands';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const articles = await getPublishedArticles();
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '使用教程与文章', url: '/guides/' },
+];
+---
+
+<BaseLayout
+  title={`使用教程与深度文章中心｜${SITE.name}`}
+  description="收录 24 篇梯子推荐、机场选购、线路与 IP 知识、协议百科、客户端使用与故障排查深度指南。"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <PageHeader
+    eyebrow="GUIDES & ARTICLES"
+    title="使用教程与深度文章"
+    description="按搜索意图与实际问题组织内容，先给结论，再展开对比表格与排障步骤。"
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="section-light">
+    <div class="container">
+      <div class="guides-grid">
+        {articles.map((a) => (
+          <a href={`/articles/${a.id}/`} class="guide-card">
+            <div class="guide-meta">
+              <span class="tag">{a.data.category}</span>
+              <span class="mono">{formatDate(a.data.updatedAt)}</span>
+            </div>
+            <h2>{a.data.title}</h2>
+            <p>{a.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .guides-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+  }
+  .guide-card {
+    background: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+  }
+  .guide-card:hover {
+    border-color: var(--tizi-glacier-strong);
+  }
+  .guide-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--tizi-muted);
+    margin-bottom: 12px;
+  }
+  .guide-card h2 {
+    margin: 0 0 10px;
+    font-size: 19px;
+    line-height: 1.4;
+  }
+  .guide-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--tizi-slate);
+    line-height: 1.65;
+  }
+  @media (max-width: 768px) {
+    .guides-grid { grid-template-columns: 1fr; }
+  }
+</style>

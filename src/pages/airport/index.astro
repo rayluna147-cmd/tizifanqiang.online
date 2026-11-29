@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHeader from '@/components/PageHeader.astro';
+import BrandDirectorySection from '@/components/BrandDirectorySection.astro';
+import { SITE } from '@/data/site';
+import { getPublishedBrands, getDraftBrandsCount, getPublishedArticles } from '@/utils/brands';
+import { buildBreadcrumbJsonLd } from '@/utils/seo';
+
+const brands = await getPublishedBrands();
+const draftCount = await getDraftBrandsCount();
+const articles = (await getPublishedArticles()).filter((a) => a.data.category === '梯子推荐');
+const breadcrumbs = [
+  { name: '首页', url: '/' },
+  { name: '机场推荐', url: '/airport/' },
+];
+---
+
+<BaseLayout
+  title={`机场推荐总览：按场景与预算理性挑选｜${SITE.name}`}
+  description="按日常办公、流媒体观影、开发者与低预算备用场景整理机场推荐思路、核验品牌档案与选购指南。"
+  jsonLd={[buildBreadcrumbJsonLd(breadcrumbs)]}
+>
+  <PageHeader
+    eyebrow="AIRPORT RECOMMENDATIONS"
+    title="机场推荐总览"
+    description="不盲目追逐低价与夸张宣传。先明确你的使用场景、设备数量与月流量需求，再对照线路架构与核验档案做出决定。"
+    breadcrumbs={breadcrumbs}
+  />
+  <BrandDirectorySection brands={brands} draftCount={draftCount} />
+  <section class="section-white">
+    <div class="container">
+      <h2 class="section-title" style="margin-bottom: 24px;">推荐阅读：选购决策指南</h2>
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
+        {articles.map((a) => (
+          <a href={`/articles/${a.id}/`} style="background:var(--tizi-paper-elevated); border:1px solid var(--tizi-border); border-radius:var(--radius-sm); padding:22px; display:block;">
+            <span class="tag">{a.data.category}</span>
+            <h3 style="margin:12px 0 8px; font-size:18px;">{a.data.title}</h3>
+            <p style="margin:0; font-size:14px; color:var(--tizi-slate);">{a.data.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

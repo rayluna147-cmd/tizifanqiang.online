@@ -1,0 +1,538 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import HeroVisual from '@/components/HeroVisual.astro';
+import BrandDirectorySection from '@/components/BrandDirectorySection.astro';
+import RankingTable from '@/components/RankingTable.astro';
+import { SITE } from '@/data/site';
+import { KNOWLEDGE_TOPICS, PLATFORM_GUIDES } from '@/data/topics';
+import {
+  getFeaturedBrands,
+  getPublishedBrands,
+  getDraftBrandsCount,
+  getPublishedArticles,
+  formatDate,
+} from '@/utils/brands';
+
+const featuredBrands = await getFeaturedBrands(SITE.featuredLimit);
+const allPublishedBrands = await getPublishedBrands();
+const draftCount = await getDraftBrandsCount();
+const articles = await getPublishedArticles();
+const leadArticle = articles.find((a) => a.data.featured) || articles[0];
+const listArticles = articles.filter((a) => a.id !== leadArticle?.id).slice(0, 6);
+---
+
+<BaseLayout
+  title={SITE.titleDefault}
+  description={SITE.description}
+  transparentHero={true}
+>
+  <!-- 01. Immersive Brand Hero -->
+  <section class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow mono">TIZI. NETWORK GUIDE · 2026</div>
+        <h1 class="hero-title">
+          <span class="hero-line line-1">梯子推荐，</span>
+          <span class="hero-line line-2">找到适合自己的选择。</span>
+        </h1>
+        <p class="hero-subtitle">
+          从机场品牌、套餐价格、网络线路到客户端使用，为你提供清晰、实用的选择参考。
+        </p>
+
+        <div class="hero-actions">
+          <a href="/rankings/" class="btn btn-primary">探索推荐榜单</a>
+          <a href="/guides/" class="btn btn-ghost-dark">浏览使用指南</a>
+        </div>
+
+        <form class="hero-search" data-hero-search-form role="search">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.75"/>
+            <path d="M13.5 13.5L17.5 17.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            name="q"
+            placeholder="搜索机场品牌、Clash、小火箭、Windows、Android……"
+            aria-label="搜索机场品牌、客户端与教程"
+          />
+          <button type="submit">检索</button>
+        </form>
+
+        <div class="hero-metrics mono">
+          <span><strong>24</strong> 篇核心深度指南</span>
+          <span><strong>12</strong> 款客户端百科</span>
+          <span><strong>动态</strong> 品牌档案库</span>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <HeroVisual />
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. Featured Brands Directory -->
+  <BrandDirectorySection brands={featuredBrands} draftCount={draftCount} />
+
+  <!-- 03. Editorial Ranking -->
+  <RankingTable brands={allPublishedBrands} compact={true} />
+
+  <!-- 04. Platforms & Clients (Dark Contrast Section) -->
+  <section class="section-dark">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-eyebrow">MULTI-PLATFORM CLIENTS</div>
+          <h2 class="section-title">选择适合你的客户端</h2>
+          <p class="section-subtitle">
+            准确区分代理内核、客户端软件与维护状态，按操作系统直接匹配当前活跃维护的正规软件。
+          </p>
+        </div>
+        <a href="/clients/" class="btn btn-ghost-dark">进入客户端百科 →</a>
+      </div>
+
+      <div class="platform-grid reveal">
+        {PLATFORM_GUIDES.map((p) => (
+          <a href={p.href} class="platform-card">
+            <div class="platform-top">
+              <span class="mono platform-tag">{p.tagline}</span>
+              <span class="platform-arrow" aria-hidden="true">↗</span>
+            </div>
+            <h3>{p.name}</h3>
+            <p>{p.summary}</p>
+            <div class="platform-rec">
+              {p.recommended.map((clientName) => (
+                <span class="tag tag-dark">{clientName}</span>
+              ))}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. Network, IP & Protocol Knowledge Matrix -->
+  <section class="section-light">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-eyebrow">INFRASTRUCTURE KNOWLEDGE</div>
+          <h2 class="section-title">线路、IP 与协议知识库</h2>
+          <p class="section-subtitle">
+            看懂中转、BGP 与直连架构，分清原生 IP、家宽 IP 与住宅 IP，理解主流代理协议的演进与兼容边界。
+          </p>
+        </div>
+        <a href="/network/" class="btn btn-ghost-light">全部技术专题 →</a>
+      </div>
+
+      <div class="knowledge-grid reveal">
+        {KNOWLEDGE_TOPICS.map((topic) => (
+          <a href={topic.href} class="knowledge-item">
+            <div class="knowledge-meta">
+              <span class="tag">{topic.group}</span>
+              <span class="mono knowledge-go">→</span>
+            </div>
+            <h3>{topic.title}</h3>
+            <p>{topic.subtitle}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. Latest Editorial Articles (Lead + List) -->
+  <section class="section-white">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-eyebrow">EDITORIAL ARCHIVE</div>
+          <h2 class="section-title">最新深度文章与指南</h2>
+          <p class="section-subtitle">
+            先给结论，再展开技术细节与对比表格。所有文章均标明更新时间与资料来源。
+          </p>
+        </div>
+        <a href="/guides/" class="btn btn-ghost-light">浏览全部 24 篇文章 →</a>
+      </div>
+
+      <div class="articles-layout reveal">
+        {leadArticle && (
+          <article class="lead-article">
+            <div class="lead-meta">
+              <span class="tag tag-copper">{leadArticle.data.category}</span>
+              <span class="mono">{formatDate(leadArticle.data.updatedAt)}</span>
+            </div>
+            <h3>
+              <a href={`/articles/${leadArticle.id}/`}>{leadArticle.data.title}</a>
+            </h3>
+            <p>{leadArticle.data.summary}</p>
+            <div class="lead-footer">
+              <a href={`/articles/${leadArticle.id}/`} class="btn btn-ink">阅读完整指南</a>
+            </div>
+          </article>
+        )}
+
+        <div class="article-list">
+          {listArticles.map((article) => (
+            <article class="article-row">
+              <div class="article-row-meta">
+                <span class="tag">{article.data.category}</span>
+                <span class="mono">{formatDate(article.data.updatedAt)}</span>
+              </div>
+              <h3>
+                <a href={`/articles/${article.id}/`}>{article.data.title}</a>
+              </h3>
+              <p>{article.data.summary}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-section {
+    background-color: var(--tizi-ink);
+    color: var(--tizi-paper);
+    min-height: 700px;
+    padding: calc(var(--header-height) + 56px) 0 72px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 75% 42%, rgba(157, 198, 218, 0.14), transparent 52%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--tizi-glacier);
+    margin-bottom: 18px;
+  }
+
+  .hero-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(36px, 4.6vw, 56px);
+    font-weight: 800;
+    line-height: 1.16;
+    letter-spacing: -0.025em;
+  }
+
+  .hero-line {
+    display: block;
+    animation: fadeUp 0.65s var(--ease-out) both;
+  }
+
+  .line-2 {
+    animation-delay: 0.12s;
+    color: var(--tizi-glacier);
+  }
+
+  .hero-subtitle {
+    margin: 22px 0 0;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--tizi-silver);
+    max-width: 560px;
+    animation: fadeUp 0.65s var(--ease-out) 0.22s both;
+  }
+
+  .hero-actions {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    animation: fadeUp 0.65s var(--ease-out) 0.3s both;
+  }
+
+  .hero-search {
+    margin-top: 28px;
+    max-width: 560px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 8px 8px 16px;
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--tizi-border-dark);
+    color: var(--tizi-silver);
+    animation: fadeUp 0.65s var(--ease-out) 0.36s both;
+  }
+
+  .hero-search:focus-within {
+    border-color: var(--tizi-glacier);
+    background-color: rgba(255, 255, 255, 0.09);
+  }
+
+  .hero-search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--tizi-paper);
+    font-size: 14.5px;
+    min-width: 0;
+  }
+
+  .hero-search input::placeholder {
+    color: var(--tizi-silver);
+  }
+
+  .hero-search button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    border: none;
+    background-color: var(--tizi-copper);
+    color: var(--tizi-white);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .hero-metrics {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-size: 12.5px;
+    color: var(--tizi-silver);
+  }
+
+  .hero-metrics strong {
+    color: var(--tizi-paper);
+    font-size: 15px;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .platform-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+  }
+
+  .platform-card {
+    background-color: var(--tizi-ink-elevated);
+    border: 1px solid var(--tizi-border-dark);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .platform-card:hover {
+    border-color: var(--tizi-glacier);
+    transform: translateY(-3px);
+  }
+
+  .platform-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--tizi-glacier);
+    margin-bottom: 14px;
+  }
+
+  .platform-card h3 {
+    margin: 0 0 10px;
+    font-size: 21px;
+    color: var(--tizi-paper);
+  }
+
+  .platform-card p {
+    margin: 0 0 18px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--tizi-silver);
+    flex: 1;
+  }
+
+  .platform-rec {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .knowledge-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+
+  .knowledge-item {
+    background-color: var(--tizi-white);
+    border: 1px solid var(--tizi-border);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+  }
+
+  .knowledge-item:hover {
+    border-color: var(--tizi-ink);
+    transform: translateY(-2px);
+  }
+
+  .knowledge-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .knowledge-go {
+    color: var(--tizi-copper);
+    font-size: 13px;
+  }
+
+  .knowledge-item h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+
+  .knowledge-item p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--tizi-slate);
+  }
+
+  .articles-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .lead-article {
+    background-color: var(--tizi-ink);
+    color: var(--tizi-paper);
+    border-radius: var(--radius-md);
+    padding: 34px;
+  }
+
+  .lead-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--tizi-silver);
+    margin-bottom: 20px;
+  }
+
+  .lead-article h3 {
+    margin: 0 0 16px;
+    font-size: 26px;
+    line-height: 1.32;
+  }
+
+  .lead-article h3 a:hover {
+    color: var(--tizi-glacier);
+  }
+
+  .lead-article p {
+    margin: 0 0 26px;
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--tizi-silver);
+  }
+
+  .lead-article .btn-ink {
+    background-color: var(--tizi-glacier);
+    color: var(--tizi-ink);
+  }
+
+  .article-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .article-row {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--tizi-border);
+  }
+
+  .article-row:first-child {
+    padding-top: 0;
+  }
+
+  .article-row-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--tizi-muted);
+    margin-bottom: 8px;
+  }
+
+  .article-row h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .article-row h3 a:hover {
+    color: var(--tizi-glacier-deep);
+  }
+
+  .article-row p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--tizi-slate);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 1080px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .hero-art {
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .platform-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .knowledge-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .articles-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero-section {
+      min-height: auto;
+      padding: calc(var(--header-height) + 32px) 0 48px;
+    }
+    .platform-grid,
+    .knowledge-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

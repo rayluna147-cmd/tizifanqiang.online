@@ -1,0 +1,34 @@
+keyword,intent,target_url,cluster,priority
+梯子推荐,核心商业/信息,/,核心推荐,P0
+机场推荐,核心商业/信息,/airport/,核心推荐,P0
+梯子排行榜,商业比较,/rankings/,核心推荐,P0
+性价比梯子,商业比较,/value/,核心推荐,P1
+稳定梯子,商业比较,/stable/,核心推荐,P1
+便宜梯子,商业比较,/articles/cheap-tizi-buying-guide/,核心推荐,P1
+新手梯子,新手教程,/articles/beginner-airport-selection-guide/,核心推荐,P1
+机场品牌大全,数据库,/brands/,品牌档案,P1
+机场套餐价格,价格比较,/pricing/,品牌档案,P1
+中转机场,技术专题,/network/relay/,线路与IP,P1
+BGP 机场,技术专题,/network/bgp/,线路与IP,P1
+直连机场,技术专题,/network/direct/,线路与IP,P1
+原生 IP 机场,技术专题,/ip/native/,线路与IP,P1
+家宽 IP 机场,技术专题,/ip/home-broadband/,线路与IP,P1
+住宅 IP 机场,技术专题,/ip/residential/,线路与IP,P1
+SS 机场,协议百科,/protocols/ss/,协议百科,P2
+SSR 机场,协议百科,/protocols/ssr/,协议百科,P2
+V2Ray 机场,协议百科,/protocols/v2ray/,协议百科,P2
+Trojan 机场,协议百科,/protocols/trojan/,协议百科,P2
+Clash 客户端,客户端百科,/clients/clash/,客户端百科,P1
+Clash Verge Rev,客户端百科,/clients/clash-verge-rev/,客户端百科,P1
+Clash Meta,客户端百科,/clients/clash-meta/,客户端百科,P1
+Mihomo,客户端百科,/clients/mihomo/,客户端百科,P1
+Shadowrocket,客户端百科,/clients/shadowrocket/,客户端百科,P1
+Quantumult X,客户端百科,/clients/quantumult-x/,客户端百科,P1
+Stash,客户端百科,/clients/stash/,客户端百科,P1
+v2rayN,客户端百科,/clients/v2rayn/,客户端百科,P1
+v2rayNG,客户端百科,/clients/v2rayng/,客户端百科,P1
+sing-box,客户端百科,/clients/sing-box/,客户端百科,P1
+Windows 机场客户端,设备指南,/platforms/windows/,设备指南,P1
+Mac 机场客户端,设备指南,/platforms/macos/,设备指南,P1
+Android 机场客户端,设备指南,/platforms/android/,设备指南,P1
+iOS 机场客户端,设备指南,/platforms/ios/,设备指南,P1

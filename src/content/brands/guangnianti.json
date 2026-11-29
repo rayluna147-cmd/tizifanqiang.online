@@ -1,0 +1,60 @@
+{
+  "name": "光年梯",
+  "englishName": "GuangNianTi",
+  "slug": "guangnianti",
+  "summary": "综合性价比与流量给得最足的一家：折前 18 元/月就能拿到 120GB 月流量，折算下来单 GB 成本在六家里最低，还支持优惠码 GNT80。对日常查资料、刷视频、用 AI 工具的主力用户来说，基本不用整天盯着流量条算计。",
+  "officialUrl": null,
+  "affiliateUrl": "https://gnt001.gntvipaff.cc/#/?code=FRrxGbbY",
+  "couponCode": "GNT80",
+  "rankOrder": 1,
+  "featured": true,
+  "status": "published",
+  "startingPriceDisplay": "¥18/月起（折前 · 120GB）",
+  "plans": [
+    {
+      "id": "gnt-monthly-120",
+      "name": "基础月付套餐",
+      "billingCycle": "月付",
+      "priceCny": 18,
+      "priceDisplay": "¥18/月（折前，优惠码 GNT80）",
+      "trafficGb": 120,
+      "trafficDisplay": "120 GB/月",
+      "deviceLimit": "以官网最新说明为准",
+      "speedLimit": "以官网最新说明为准",
+      "notes": "入门档即给到 120GB，单 GB 折前仅 ¥0.15，适合做主力月付"
+    }
+  ],
+  "supportedSystems": ["Windows", "macOS", "Android", "iOS"],
+  "compatibleClients": ["Clash Verge Rev", "Shadowrocket", "Quantumult X", "Stash", "v2rayN", "v2rayNG", "sing-box"],
+  "lineFeatures": ["主力均衡定位", "大流量入门档"],
+  "ipTypes": ["以官网节点标注为准"],
+  "protocols": ["主流订阅协议（兼容 Mihomo / 小火箭）"],
+  "pros": [
+    "折前 18 元给到 120GB 流量，六家横向对比下单 GB 成本最低",
+    "月付起步门槛低，配合优惠码 GNT80 试错成本更可控",
+    "流量余量充裕，适合日常办公、AI 工具与视频混合使用"
+  ],
+  "cons": [
+    "具体节点倍率与并发设备数会随面板调整，下单前建议核对官网最新套餐说明"
+  ],
+  "suitableFor": ["日常主力用户", "中重度流量需求", "追求高性价比的新手与老用户"],
+  "testRecords": [],
+  "sources": [
+    {
+      "title": "梯子研究所品牌档案收录",
+      "type": "provider"
+    }
+  ],
+  "lastVerifiedAt": "2026-11-29",
+  "faq": [
+    {
+      "question": "为什么把光年梯排在第一位？",
+      "answer": "同样是 18 元折前月付价位，光年梯直接给到了 120GB 流量，比同价位多出 20% 流量空间，折算单 GB 仅 ¥0.15，再加上优惠码 GNT80，综合门槛和实用度最均衡。"
+    },
+    {
+      "question": "光年梯优惠码怎么用？",
+      "answer": "通过页面入口注册后，在结算页面输入优惠码 GNT80 即可按官网当前折扣规则抵扣。"
+    }
+  ],
+  "relatedArticles": ["2026-tizi-recommendation-guide", "value-tizi-selection-guide", "airport-pricing-billing-guide"]
+}

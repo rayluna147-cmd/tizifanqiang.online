@@ -1,0 +1,55 @@
+{
+  "name": "速界",
+  "englishName": "SuJie",
+  "slug": "sujie",
+  "summary": "同属 15 元轻量化阵营的稳妥备选：折前 15 元/月配 50GB 流量，支持优惠码 sujie888。定位清晰，适合作为低预算日常方案或主力机场之外的第二条备用订阅。",
+  "officialUrl": null,
+  "affiliateUrl": "https://pygllc.speedworldaff.cc/#/?code=7s0EsI7w",
+  "couponCode": "sujie888",
+  "rankOrder": 4,
+  "featured": true,
+  "status": "published",
+  "startingPriceDisplay": "¥15/月起（折前 · 50GB）",
+  "plans": [
+    {
+      "id": "sj-monthly-50",
+      "name": "轻量月付套餐",
+      "billingCycle": "月付",
+      "priceCny": 15,
+      "priceDisplay": "¥15/月（折前，优惠码 sujie888）",
+      "trafficGb": 50,
+      "trafficDisplay": "50 GB/月",
+      "deviceLimit": "以官网最新说明为准",
+      "speedLimit": "以官网最新说明为准",
+      "notes": "15 元档轻量方案，支持优惠码 sujie888"
+    }
+  ],
+  "supportedSystems": ["Windows", "macOS", "Android", "iOS"],
+  "compatibleClients": ["Clash Verge Rev", "Shadowrocket", "v2rayN", "v2rayNG"],
+  "lineFeatures": ["低门槛月付", "轻量备用定位"],
+  "ipTypes": ["以官网节点标注为准"],
+  "protocols": ["主流订阅协议（兼容 Mihomo / 小火箭）"],
+  "pros": [
+    "15 元折前起步价加上优惠码 sujie888，总支出可控",
+    "适合与光年梯或极连云组成主备双订阅，分散单点波动风险"
+  ],
+  "cons": [
+    "基础档流量同样为 50GB，折算单 GB 成本高于 18 元百 G 档位"
+  ],
+  "suitableFor": ["低预算轻度用户", "主力机场的第二备用订阅"],
+  "testRecords": [],
+  "sources": [
+    {
+      "title": "梯子研究所品牌档案收录",
+      "type": "provider"
+    }
+  ],
+  "lastVerifiedAt": "2026-11-29",
+  "faq": [
+    {
+      "question": "速界和快狸价格流量一样，怎么区分？",
+      "answer": "两者折前均为 15 元/50GB，分别提供优惠码 kl888 与 sujie888。建议结合你本地宽带实际体验按月试错，或一家作主力轻度、另一家作备用。"
+    }
+  ],
+  "relatedArticles": ["cheap-tizi-buying-guide", "value-tizi-selection-guide"]
+}
